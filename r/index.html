@@ -117,6 +117,16 @@
     if (!/^https?:\/\//i.test(link) && !/^upi:/i.test(link)) link = "https://" + link;
     var m = $("manual"); m.href = link;
     setTimeout(function(){ m.hidden = false; }, 2500);
+    // Instagram profiles: open the Instagram app, not the website
+    var ig = link.match(/^https?:\/\/(?:www\.)?instagram\.com\/([A-Za-z0-9._]+)\/?(?:[?#].*)?$/);
+    if (ig && !/^(p|reel|reels|stories|explore|tv)$/i.test(ig[1])) {
+      var ua = navigator.userAgent || "";
+      if (/android/i.test(ua)) { location.href = "intent://instagram.com/_u/" + ig[1] + "/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=" + encodeURIComponent(link) + ";end"; return; }
+      if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) {
+        var t = setTimeout(function(){ if (!document.hidden) location.replace(link); }, 1600);
+        document.addEventListener("visibilitychange", function(){ if (document.hidden) clearTimeout(t); });
+        location.href = "instagram://user?username=" + ig[1]; return; }
+    }
     location.replace(link);
   }
 
