@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hotel Saffron Residency – your room (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10262b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--card:#fffdf8;--ink:#1f1a14;--mut:#6f665a;--line:#e6dccb;--acc:#c0622d;--acc2:#2f6b4f;--gold:#d9a441;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font:15px/1.45 "Inter Tight",system-ui,sans-serif;color:var(--ink);background:var(--bg);max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:40px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.demo{background:#111;color:#ffe9a8;font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.02em}
+.demo b{color:#fff}
+.hero{position:relative;padding:26px 20px 22px;color:#fff;background:radial-gradient(120% 90% at 85% 0%,#7a3a17 0%,transparent 60%),linear-gradient(160deg,#2a1f16,#15110c);border-radius:0 0 28px 28px;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 30px rgba(255,255,255,.03),0 0 0 60px rgba(255,255,255,.02)}
+.brand{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.logo{width:62px;height:62px;border-radius:18px;background:linear-gradient(145deg,#f3d9a4,#c0622d);display:grid;place-items:center;font-size:30px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.brand h1{font:500 24px/1.1 Lora,serif}
+.brand p{color:#e9d9c2;font-size:13px;margin-top:3px}
+.open{display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-size:12.5px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;position:relative;z-index:1}
+.open i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.offer{margin:-14px 16px 0;position:relative;z-index:2;background:linear-gradient(100deg,var(--gold),#f0c977);color:#2a1d08;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px rgba(120,80,20,.25)}
+.offer b{display:block;font-size:14.5px}
+.offer small{font-size:12px;opacity:.8}
+.offer .e{font-size:26px}
+h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:24px 20px 10px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;text-align:center;line-height:1.15;transition:transform .15s}
+.ic:active{transform:scale(.95)}
+.ic span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px}
+.list{padding:0 16px;display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;text-align:left;width:100%}
+.row .e{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.row b{display:block;font-size:15px}
+.row small{color:var(--mut);font-size:12.5px}
+.row .go{margin-left:auto;color:var(--mut);font-size:18px}
+.special{margin:0 16px;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex}
+.special .pic{width:110px;flex:none;background:linear-gradient(160deg,#e9b872,#9c4a1d);display:grid;place-items:center;font-size:50px}
+.special div.t{padding:14px}
+.special b{font-size:16px;display:block}
+.special p{color:var(--mut);font-size:13px;margin:3px 0 8px}
+.special em{font-style:normal;font-weight:700;color:var(--acc)}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.game{border-radius:var(--r);padding:14px 10px;color:#fff;text-align:center;font-weight:700;font-size:13px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.game span{font-size:30px}
+.foot{margin:28px 16px 0;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.6}
+.foot a{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-weight:600}
+/* sheet */
+.sh{position:fixed;inset:0;background:rgba(20,15,10,.5);display:none;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(3px)}
+.sh.on{display:flex}
+.pane{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.pane h3{font-size:19px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.pane h3 button{font-size:22px;color:var(--mut);padding:0 4px}
+.pane p.s{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.btn{display:block;width:100%;text-align:center;padding:13px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;margin-top:10px}
+.btn.alt{background:#efe7d8;color:var(--ink)}
+.wifi{background:#f4eee2;border-radius:16px;padding:14px;display:grid;gap:8px}
+.wifi div{display:flex;justify-content:space-between;font-size:14px}
+.wifi b{font-family:ui-monospace,monospace;font-size:15px}
+.note{font-size:12px;color:var(--mut);background:#fbf3df;border:1px dashed #e2c98d;border-radius:12px;padding:9px 11px;margin-top:12px}
+/* wheel */
+.wheelwrap{position:relative;width:260px;height:260px;margin:10px auto}
+.wheel{width:100%;height:100%;border-radius:50%;transition:transform 4s cubic-bezier(.17,.67,.2,1);box-shadow:0 0 0 6px #2a1f16,0 12px 30px rgba(0,0,0,.25)}
+.pin{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid var(--ink);z-index:2}
+.won{text-align:center;font-weight:700;font-size:17px;min-height:26px;margin-top:6px}
+/* ttt */
+.ttt{display:grid;grid-template-columns:repeat(3,84px);gap:8px;justify-content:center;margin:10px 0}
+.ttt button{height:84px;border-radius:16px;background:#f4eee2;font-size:38px;font-weight:800}
+.msg{text-align:center;font-weight:700;min-height:24px}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.mem button{aspect-ratio:1;border-radius:14px;background:#2a1f16;font-size:28px;color:transparent;transition:.2s}
+.mem button.up,.mem button.ok{background:#f4eee2;color:inherit}
+.mem button.ok{opacity:.55}
+.stars{display:flex;justify-content:center;gap:8px;font-size:36px;margin:10px 0}
+.stars button{filter:grayscale(1);opacity:.4}
+.stars button.on{filter:none;opacity:1}
+textarea,input,select{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}
+label{font-size:12.5px;font-weight:600;color:var(--mut);display:block;margin:10px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:11px 16px;border-radius:14px;font-size:13.5px;z-index:99;transition:.3s;max-width:90%;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<div class="demo"><b>DEMO</b> · sample hotel made by Infinity Technologies · this card replaces the room phone list and menu folder</div>
+
+<header class="hero" style="background:radial-gradient(120% 90% at 85% 0%,#1f5a63 0%,transparent 60%),linear-gradient(160deg,#10262b,#0a1416)">
+  <div class="brand"><div class="logo" style="background:linear-gradient(145deg,#cfe8e4,#2c7a7b)">🏨</div><div><h1>Hotel Saffron Residency</h1><p>Room <b id="rno">204</b> · Welcome, enjoy your stay</p></div></div>
+  <div class="open"><i></i><span>Reception open 24 hours · Checkout 11 am</span></div>
+</header>
+
+<div class="offer" style="background:linear-gradient(100deg,#9ad1c8,#d8efe9);color:#0d2b2f"><div class="e">🍳</div><div><b>Breakfast 7:00 – 10:30 am</b><small>Ground floor restaurant · included with your room</small></div></div>
+
+<h2>Room services</h2>
+<div class="grid">
+  <button class="ic" data-open="food"><span style="background:#fde7d6">🍽️</span>Order food</button>
+  <button class="ic" data-open="hk"><span style="background:#e0f3e7">🧹</span>House­keeping</button>
+  <button class="ic" data-demo="The phone dials the reception directly."><span style="background:#eee6ff">📞</span>Call reception</button>
+  <button class="ic" data-open="wifi"><span style="background:#dcefff">📶</span>Wi-Fi</button>
+  <button class="ic" data-open="wake"><span style="background:#fff1c7">⏰</span>Wake-up call</button>
+  <button class="ic" data-open="cab"><span style="background:#ffe1e1">🚕</span>Book a cab</button>
+  <button class="ic" data-open="laundry"><span style="background:#e7f0ff">👕</span>Laundry</button>
+  <button class="ic" data-open="late"><span style="background:#efe7d8">🕚</span>Late checkout</button>
+</div>
+
+<h2>Hotel information</h2>
+<div class="list">
+  <div class="row"><div class="e" style="background:#e0f3e7">🍳</div><div><b>Breakfast</b><small>7:00 – 10:30 am · ground floor</small></div></div>
+  <div class="row"><div class="e" style="background:#dcefff">🏋️</div><div><b>Gym</b><small>6 am – 10 pm · first floor</small></div></div>
+  <div class="row"><div class="e" style="background:#fde7d6">🚗</div><div><b>Parking</b><small>Free · basement · ask reception for the token</small></div></div>
+  <div class="row"><div class="e" style="background:#ffe1e1">🩺</div><div><b>Doctor on call</b><small>24 hours · ask reception</small></div></div>
+</div>
+
+<h2>Explore Amritsar</h2>
+<div class="list">
+  <button class="row" data-cab="Golden Temple"><div class="e" style="background:#fff1c7">🛕</div><div><b>Golden Temple (Harmandir Sahib)</b><small>Open all day and night · langar for everyone</small></div><span class="go">🚕</span></button>
+  <button class="row" data-cab="Jallianwala Bagh"><div class="e" style="background:#e0f3e7">🌳</div><div><b>Jallianwala Bagh</b><small>Next to the Golden Temple</small></div><span class="go">🚕</span></button>
+  <button class="row" data-cab="Partition Museum"><div class="e" style="background:#eee6ff">🏛️</div><div><b>Partition Museum</b><small>Town Hall · closed on Mondays</small></div><span class="go">🚕</span></button>
+  <button class="row" data-cab="Wagah Border"><div class="e" style="background:#ffe1e1">🇮🇳</div><div><b>Attari–Wagah Border ceremony</b><small>Every evening · leave about 2–3 hours before sunset</small></div><span class="go">🚕</span></button>
+</div>
+
+<h2>Before you leave</h2>
+<div class="list">
+  <a class="row" href="../review-demo/"><div class="e" style="background:#fff1c7">⭐</div><div><b>Rate your stay</b><small>Takes 10 seconds</small></div><span class="go">›</span></a>
+  <button class="row" data-open="fb"><div class="e" style="background:#fde7d6">💭</div><div><b>Tell the manager</b><small>Any problem? Tell us privately</small></div><span class="go">›</span></button>
+  <button class="row" data-demo="Instagram app opens on the hotel's page."><div class="e" style="background:linear-gradient(45deg,#fdd36a,#f3517a,#8b4fe0)">📸</div><div><b>Follow us on Instagram</b><small>Offers for your next stay</small></div><span class="go">›</span></button>
+</div>
+
+<div class="foot">This is a sample page. Your hotel's page will have your name, rooms, menu and links. Each room's card knows its room number.<br>
+<a href="https://wa.me/919815803736?text=Hi%2C%20I%20saw%20the%20hotel%20room%20demo.%20I%20want%20this%20for%20my%20hotel.">Get this for your hotel · Infinity</a><br><br>Infinity Technologies · Amritsar · 98158 03736</div>
+
+<!-- sheets -->
+<div class="sh" id="food"><div class="pane"><h3>🍽️ In-room dining <button data-x>×</button></h3><p class="s">Order goes to the kitchen with your room number.</p>
+  <div class="list" style="padding:0" id="menu"></div>
+  <button class="btn" id="fOrder">Send order · <span id="ftot">₹0</span></button>
+  <div class="note">Sample menu and prices for the demo.</div></div></div>
+
+<div class="sh" id="track"><div class="pane"><h3>🧾 Your order <button data-x>×</button></h3><p class="s">Room <span class="rn">204</span></p>
+  <div class="list" style="padding:0" id="steps"></div></div></div>
+
+<div class="sh" id="hk"><div class="pane"><h3>🧹 Housekeeping <button data-x>×</button></h3><p class="s">Tap what you need. Reception gets it with your room number.</p>
+  <div class="two" id="hkItems"></div>
+  <button class="btn" id="hkGo">Send request</button></div></div>
+
+<div class="sh" id="wifi"><div class="pane"><h3>📶 Wi-Fi <button data-x>×</button></h3><p class="s">Free for all guests.</p>
+  <div class="wifi"><div><span>Network</span><b>Saffron_Guest</b></div><div><span>Password</span><b>welcome204</b></div></div>
+  <button class="btn" data-copy="welcome204">Copy password</button></div></div>
+
+<div class="sh" id="wake"><div class="pane"><h3>⏰ Wake-up call <button data-x>×</button></h3><p class="s">Reception will call your room.</p>
+  <label>Time</label><input id="wt" type="time" value="07:00">
+  <button class="btn" id="wGo">Set wake-up call</button></div></div>
+
+<div class="sh" id="cab"><div class="pane"><h3>🚕 Book a cab <button data-x>×</button></h3><p class="s">Reception arranges a trusted driver.</p>
+  <label>Where to?</label><input id="cTo" placeholder="Golden Temple, airport, railway station…">
+  <div class="two"><div><label>When</label><input id="cAt" type="time" value="10:00"></div><div><label>People</label><select><option>1–2</option><option>3–4</option><option>5–7</option></select></div></div>
+  <button class="btn" id="cGo">Request cab</button></div></div>
+
+<div class="sh" id="laundry"><div class="pane"><h3>👕 Laundry <button data-x>×</button></h3><p class="s">Bag is in your wardrobe. We pick it up from your room.</p>
+  <label>Service</label><select><option>Wash &amp; iron (next day)</option><option>Only iron (same day)</option><option>Express (6 hours)</option></select>
+  <button class="btn" id="lGo">Ask for pickup</button></div></div>
+
+<div class="sh" id="late"><div class="pane"><h3>🕚 Late checkout <button data-x>×</button></h3><p class="s">Normal checkout is 11 am. Ask for more time.</p>
+  <label>Leave by</label><select><option>12 pm</option><option>1 pm</option><option>2 pm</option><option>Evening (half day charge)</option></select>
+  <button class="btn" id="lcGo">Send request</button></div></div>
+
+<div class="sh" id="fb"><div class="pane"><h3>💭 Tell the manager <button data-x>×</button></h3><p class="s">Goes straight to the manager's phone.</p>
+  <div class="stars" id="fst"><button>⭐</button><button>⭐</button><button>⭐</button><button>⭐</button><button>⭐</button></div>
+  <textarea id="ftx" rows="3" placeholder="AC not cooling, need more towels…"></textarea>
+  <button class="btn" id="fGo">Send</button></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id), room=(new URLSearchParams(location.search).get("room")||"204").replace(/[^\w-]/g,"").slice(0,6)||"204";
+$("rno").textContent=room; document.querySelectorAll(".rn").forEach(e=>e.textContent=room);
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2800);};
+const close=id=>$(id).classList.remove("on");
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]"); if(o){$(o.dataset.open).classList.add("on");return;}
+  const d=e.target.closest("[data-demo]"); if(d){toast("Demo: "+d.dataset.demo);return;}
+  const cb=e.target.closest("[data-cab]"); if(cb){$("cTo").value=cb.dataset.cab;$("cab").classList.add("on");return;}
+  if(e.target.closest("[data-x]")||e.target.classList.contains("sh")){e.target.closest(".sh").classList.remove("on");return;}
+  const c=e.target.closest("[data-copy]"); if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>toast("Password copied ✓"),()=>toast("Password: "+c.dataset.copy));}
+});
+/* food */
+const M=[["🍳","Masala omelette + toast",180],["🥪","Club sandwich",260],["🍛","Dal makhani + 2 naan",320],["🍗","Butter chicken + rice",420],["🍜","Veg hakka noodles",240],["☕","Tea / coffee",80],["🥤","Fresh lime soda",90]];
+const q=M.map(()=>0);
+const drawMenu=()=>{ $("menu").innerHTML=M.map((m,i)=>`<div class="row"><div class="e" style="background:#f4eee2">${m[0]}</div><div><b>${m[1]}</b><small>₹${m[2]}</small></div>
+  <div style="margin-left:auto;display:flex;gap:8px;align-items:center"><button class="btn alt" style="margin:0;width:34px;padding:6px" data-m="${i}" data-d="-1">−</button><b>${q[i]}</b><button class="btn" style="margin:0;width:34px;padding:6px" data-m="${i}" data-d="1">+</button></div></div>`).join("");
+  $("ftot").textContent="₹"+M.reduce((s,m,i)=>s+m[2]*q[i],0).toLocaleString("en-IN"); };
+drawMenu();
+$("menu").onclick=e=>{const b=e.target.closest("[data-m]"); if(!b) return; const i=+b.dataset.m; q[i]=Math.max(0,q[i]+ +b.dataset.d); drawMenu();};
+$("fOrder").onclick=()=>{ if(!q.some(Boolean)){toast("Add something first");return;} close("food"); $("track").classList.add("on");
+  const S=[["✅","Order received by the kitchen"],["👨‍🍳","Being prepared"],["🛎️","On the way to room "+room]]; let k=0;
+  const draw=()=>{$("steps").innerHTML=S.map((s,i)=>`<div class="row" style="opacity:${i<=k?1:.35}"><div class="e" style="background:${i<=k?"#e0f3e7":"#f4eee2"}">${s[0]}</div><div><b>${s[1]}</b><small>${i<=k?"Done":"Waiting"}</small></div></div>`).join("");};
+  draw(); const t=setInterval(()=>{k++; draw(); if(k>=2){clearInterval(t); q.fill(0); drawMenu();}},2500); };
+/* housekeeping */
+const H=["🧺 Extra towels","🧹 Clean my room","💧 Drinking water","🧴 Toiletries","🛏️ Extra pillow","👔 Iron & board"]; const hs=new Set();
+$("hkItems").innerHTML=H.map((h,i)=>`<button class="btn alt" style="margin:0" data-h="${i}">${h}</button>`).join("");
+$("hkItems").onclick=e=>{const b=e.target.closest("[data-h]"); if(!b) return; const i=+b.dataset.h; hs.has(i)?hs.delete(i):hs.add(i); b.style.background=hs.has(i)?"#1f1a14":""; b.style.color=hs.has(i)?"#fff":"";};
+$("hkGo").onclick=()=>{ if(!hs.size){toast("Tap what you need first");return;} close("hk"); toast("Demo: reception got your request for room "+room+" ✓"); };
+$("wGo").onclick=()=>{ close("wake"); toast("Demo: wake-up call set for "+$("wt").value+" ✓"); };
+$("cGo").onclick=()=>{ if(!$("cTo").value.trim()){toast("Where do you want to go?");return;} close("cab"); toast("Demo: reception will confirm your cab to "+$("cTo").value+" ✓"); };
+$("lGo").onclick=()=>{ close("laundry"); toast("Demo: laundry pickup requested ✓"); };
+$("lcGo").onclick=()=>{ close("late"); toast("Demo: late checkout request sent ✓"); };
+let fs=0; $("fst").onclick=e=>{const b=e.target.closest("button"); if(!b) return; fs=[...$("fst").children].indexOf(b)+1; [...$("fst").children].forEach((x,i)=>x.classList.toggle("on",i<fs));};
+$("fGo").onclick=()=>{ if(!fs){toast("Tap the stars first");return;} close("fb"); toast("Demo: sent to the manager ✓"); };
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rajesh Kumar – digital visiting card (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f1a14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--card:#fffdf8;--ink:#1f1a14;--mut:#6f665a;--line:#e6dccb;--acc:#c0622d;--acc2:#2f6b4f;--gold:#d9a441;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font:15px/1.45 "Inter Tight",system-ui,sans-serif;color:var(--ink);background:var(--bg);max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:40px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.demo{background:#111;color:#ffe9a8;font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.02em}
+.demo b{color:#fff}
+.hero{position:relative;padding:26px 20px 22px;color:#fff;background:radial-gradient(120% 90% at 85% 0%,#7a3a17 0%,transparent 60%),linear-gradient(160deg,#2a1f16,#15110c);border-radius:0 0 28px 28px;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 30px rgba(255,255,255,.03),0 0 0 60px rgba(255,255,255,.02)}
+.brand{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.logo{width:62px;height:62px;border-radius:18px;background:linear-gradient(145deg,#f3d9a4,#c0622d);display:grid;place-items:center;font-size:30px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.brand h1{font:500 24px/1.1 Lora,serif}
+.brand p{color:#e9d9c2;font-size:13px;margin-top:3px}
+.open{display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-size:12.5px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;position:relative;z-index:1}
+.open i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.offer{margin:-14px 16px 0;position:relative;z-index:2;background:linear-gradient(100deg,var(--gold),#f0c977);color:#2a1d08;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px rgba(120,80,20,.25)}
+.offer b{display:block;font-size:14.5px}
+.offer small{font-size:12px;opacity:.8}
+.offer .e{font-size:26px}
+h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:24px 20px 10px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;text-align:center;line-height:1.15;transition:transform .15s}
+.ic:active{transform:scale(.95)}
+.ic span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px}
+.list{padding:0 16px;display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;text-align:left;width:100%}
+.row .e{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.row b{display:block;font-size:15px}
+.row small{color:var(--mut);font-size:12.5px}
+.row .go{margin-left:auto;color:var(--mut);font-size:18px}
+.special{margin:0 16px;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex}
+.special .pic{width:110px;flex:none;background:linear-gradient(160deg,#e9b872,#9c4a1d);display:grid;place-items:center;font-size:50px}
+.special div.t{padding:14px}
+.special b{font-size:16px;display:block}
+.special p{color:var(--mut);font-size:13px;margin:3px 0 8px}
+.special em{font-style:normal;font-weight:700;color:var(--acc)}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.game{border-radius:var(--r);padding:14px 10px;color:#fff;text-align:center;font-weight:700;font-size:13px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.game span{font-size:30px}
+.foot{margin:28px 16px 0;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.6}
+.foot a{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-weight:600}
+/* sheet */
+.sh{position:fixed;inset:0;background:rgba(20,15,10,.5);display:none;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(3px)}
+.sh.on{display:flex}
+.pane{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.pane h3{font-size:19px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.pane h3 button{font-size:22px;color:var(--mut);padding:0 4px}
+.pane p.s{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.btn{display:block;width:100%;text-align:center;padding:13px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;margin-top:10px}
+.btn.alt{background:#efe7d8;color:var(--ink)}
+.wifi{background:#f4eee2;border-radius:16px;padding:14px;display:grid;gap:8px}
+.wifi div{display:flex;justify-content:space-between;font-size:14px}
+.wifi b{font-family:ui-monospace,monospace;font-size:15px}
+.note{font-size:12px;color:var(--mut);background:#fbf3df;border:1px dashed #e2c98d;border-radius:12px;padding:9px 11px;margin-top:12px}
+/* wheel */
+.wheelwrap{position:relative;width:260px;height:260px;margin:10px auto}
+.wheel{width:100%;height:100%;border-radius:50%;transition:transform 4s cubic-bezier(.17,.67,.2,1);box-shadow:0 0 0 6px #2a1f16,0 12px 30px rgba(0,0,0,.25)}
+.pin{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid var(--ink);z-index:2}
+.won{text-align:center;font-weight:700;font-size:17px;min-height:26px;margin-top:6px}
+/* ttt */
+.ttt{display:grid;grid-template-columns:repeat(3,84px);gap:8px;justify-content:center;margin:10px 0}
+.ttt button{height:84px;border-radius:16px;background:#f4eee2;font-size:38px;font-weight:800}
+.msg{text-align:center;font-weight:700;min-height:24px}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.mem button{aspect-ratio:1;border-radius:14px;background:#2a1f16;font-size:28px;color:transparent;transition:.2s}
+.mem button.up,.mem button.ok{background:#f4eee2;color:inherit}
+.mem button.ok{opacity:.55}
+.stars{display:flex;justify-content:center;gap:8px;font-size:36px;margin:10px 0}
+.stars button{filter:grayscale(1);opacity:.4}
+.stars button.on{filter:none;opacity:1}
+textarea,input,select{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}
+label{font-size:12.5px;font-weight:600;color:var(--mut);display:block;margin:10px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:11px 16px;border-radius:14px;font-size:13.5px;z-index:99;transition:.3s;max-width:90%;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<div class="demo"><b>DEMO</b> · sample digital visiting card made by Infinity Technologies</div>
+<header class="hero" style="text-align:center;padding:30px 20px 40px;background:radial-gradient(120% 90% at 50% 0%,#3b3f8f 0%,transparent 65%),linear-gradient(160deg,#16182e,#0b0c18)">
+  <div class="logo" style="margin:0 auto;width:92px;height:92px;border-radius:50%;font:600 34px/1 'Inter Tight';background:linear-gradient(145deg,#c9cdfb,#5a60d8);color:#fff">RK</div>
+  <h1 style="font:500 26px/1.15 Lora,serif;margin-top:14px">Rajesh Kumar</h1>
+  <p style="color:#c9cbe8;font-size:14px;margin-top:4px">Owner · Kumar Electronics (sample)</p>
+  <p style="color:#9fa3cf;font-size:12.5px;margin-top:2px">Hall Bazaar, Amritsar</p>
+</header>
+<div class="offer" style="background:#fff;color:var(--ink);justify-content:center;border:1px solid var(--line)"><button class="btn" id="vcf" style="margin:0;max-width:280px">👤 Save contact to phone</button></div>
+<h2>Contact</h2>
+<div class="grid">
+  <button class="ic" data-demo="The phone dials Rajesh."><span style="background:#eee6ff">📞</span>Call</button>
+  <button class="ic" data-demo="WhatsApp chat opens with Rajesh."><span style="background:#d8f6df">💬</span>WhatsApp</button>
+  <button class="ic" data-demo="Email app opens with Rajesh's address."><span style="background:#dcefff">✉️</span>Email</button>
+  <button class="ic" data-demo="Google Maps opens with the route to the shop."><span style="background:#ffe1e1">📍</span>Shop location</button>
+</div>
+<h2>More</h2>
+<div class="list">
+  <button class="row" data-demo="Opens the business website."><div class="e" style="background:#e0f3e7">🌐</div><div><b>Website</b><small>See all products</small></div><span class="go">›</span></button>
+  <button class="row" data-demo="Opens the Instagram page."><div class="e" style="background:linear-gradient(45deg,#fdd36a,#f3517a,#8b4fe0)">📸</div><div><b>Instagram</b><small>New arrivals every week</small></div><span class="go">›</span></button>
+  <button class="row" data-demo="Opens the UPI app to pay Kumar Electronics."><div class="e" style="background:#fff1c7">💳</div><div><b>Pay by UPI</b><small>GPay · PhonePe · Paytm</small></div><span class="go">›</span></button>
+  <a class="row" href="../review-demo/"><div class="e" style="background:#fde7d6">⭐</div><div><b>Google review</b><small>Happy with us? Leave 5 stars</small></div><span class="go">›</span></a>
+  <button class="row" id="share"><div class="e" style="background:#efe7d8">🔗</div><div><b>Share this card</b><small>Send it on WhatsApp</small></div><span class="go">›</span></button>
+</div>
+<div class="foot">A paper card gets thrown away. This one saves straight into the phone.<br>
+<a href="https://wa.me/919815803736?text=Hi%2C%20I%20saw%20the%20digital%20visiting%20card%20demo.%20I%20want%20one.">Get your own card · Infinity</a><br><br>Infinity Technologies · Amritsar · 98158 03736</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600);};
+document.addEventListener("click",e=>{const d=e.target.closest("[data-demo]"); if(d) toast("Demo: "+d.dataset.demo);});
+$("vcf").onclick=()=>{ const v="BEGIN:VCARD\nVERSION:3.0\nFN:Rajesh Kumar (demo)\nORG:Kumar Electronics (sample)\nTITLE:Owner\nNOTE:Demo card by Infinity Technologies\nEND:VCARD";
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"})); a.download="Rajesh-Kumar-demo.vcf"; a.click(); toast("Contact file downloaded – open it to save"); };
+$("share").onclick=()=>{ const u=location.href; if(navigator.share) navigator.share({title:"Rajesh Kumar",url:u}).catch(()=>{}); else location.href="https://wa.me/?text="+encodeURIComponent(u); };
+</script>
+</body>
+</html>
