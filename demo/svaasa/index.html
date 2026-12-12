@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ranjit's Svaasa – room card concept</title><meta name="robots" content="noindex"><meta name="theme-color" content="#3a1810">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{--bg:#3a1810;--card:rgba(52,22,14,.6);--card2:#8c3b22;--ink:#f8ead6;--soft:rgba(248,234,214,.78);--faint:rgba(248,234,214,.55);--acc:#d6a05b;--acc2:#f0c98a;--line:rgba(214,160,91,.3);
+  --head:"Cormorant Garamond",Georgia,serif;--body:Jost,system-ui,sans-serif;--thead:"Cormorant Garamond",serif;--tw:600;--h1w:500;--h1s:52px;--h1ls:.02em;--r:3px;--pink:#3a1810;--numf:"Cormorant Garamond";
+  --veil:linear-gradient(180deg,rgba(30,10,6,.1),rgba(30,10,6,.15) 35%,rgba(30,10,6,.75) 75%,rgba(30,10,6,.95))}
+.t b{font-size:19px}
+.art{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 18%,rgba(240,170,90,.35),transparent 70%),linear-gradient(180deg,#6e2b18,#3a1810 60%)}
+.bricks{position:absolute;inset:0;opacity:.18;background-image:linear-gradient(#2a0f08 2px,transparent 2px),linear-gradient(90deg,#2a0f08 2px,transparent 2px),linear-gradient(90deg,#2a0f08 2px,transparent 2px);
+  background-size:60px 26px,60px 52px,60px 52px;background-position:0 0,0 0,30px 26px}
+.arches{position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center;gap:18px;opacity:.3}
+.arches div{width:70px;height:150px;border:2px solid #f0c98a;border-bottom:0;border-radius:35px 35px 0 0;position:relative;background:linear-gradient(180deg,rgba(255,190,110,.18),rgba(255,190,110,.02))}
+.arches div:before{content:"";position:absolute;left:50%;top:34px;width:8px;height:12px;margin-left:-4px;border-radius:50% 50% 45% 45%;background:#ffcf7a;box-shadow:0 0 18px 6px rgba(255,190,90,.75);animation:flick 2.4s ease-in-out infinite}
+.arches div:nth-child(2):before{animation-delay:.6s}.arches div:nth-child(3):before{animation-delay:1.2s}.arches div:nth-child(4):before{animation-delay:1.8s}
+@keyframes flick{0%,100%{transform:scale(1);opacity:1}40%{transform:scale(.85,1.1);opacity:.8}70%{transform:scale(1.08,.95);opacity:.95}}
+.motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffd79a;opacity:0;animation:rise 9s linear infinite}
+@keyframes rise{10%{opacity:.8}to{transform:translateY(-100vh);opacity:0}}
+</style></head><body><div id="app"></div>
+<script>
+const room=(new URLSearchParams(location.search).get("room")||"104").replace(/\W/g,"").slice(0,5)||"104";
+const motes=[...Array(14)].map((_,i)=>`<i style="left:${(i*29+5)%100}%;animation-delay:-${i*.7}s;animation-duration:${8+i%5}s"></i>`).join("");
+window.DEMO={id:"svaasa",concept:true,name:"Ranjit's Svaasa",eyebrow:"Heritage haveli · Amritsar",h1:"Ranjit's <em>Svaasa</em>",sub:`Welcome to room ${room}. Everything you need, one tap away.`,status:"Reception 24 hours · Checkout 12 noon",
+ art:`<div class="art"><div class="bricks"></div><div class="arches"><div></div><div></div><div></div><div></div></div><div class="motes">${motes}</div></div>`,
+ offer:{tag:"Today",text:"Sunset high tea in the courtyard · 5–7 pm"},
+ services:[
+  {k:"menu",title:"In-room dining",line:`Delivered to room ${room}`,go:"Order",hl:1,table:"room "+room,send:"Send to kitchen",readyText:"On the way to room "+room},
+  {k:"requests",icon:"clean",title:"Housekeeping",line:"Towels, water, cleaning",go:"Ask",lead:`Reception gets it with your room number (${room}).`,items:["🧺 Extra towels","🧹 Clean my room","💧 Drinking water","🧴 Toiletries","🛏️ Extra pillow","👔 Iron & board"],done:"Housekeeping is on the way ✓"},
+  {k:"wifi",title:"Wi-Fi",line:"Scan to connect",go:"Join",ssid:"Svaasa_Guest",pass:"demo-wifi-123"},
+  {k:"book",icon:"book",title:"Spa & wellness",line:"Ayurvedic treatments",go:"Book",lead:"The spa confirms your slot.",fields:[{l:"Treatment",o:["Abhyanga massage (60 min)","Shirodhara (45 min)","Foot reflexology (30 min)","Couple's massage (60 min)"]},{l:"Time",t:"time",v:"17:00"}],btn:"Book treatment",done:"The spa will confirm your slot ✓"},
+  {k:"book",icon:"book",title:"Morning yoga",line:"In the courtyard",go:"Join",lead:"A short guided session before breakfast.",fields:[{l:"Day",o:["Tomorrow","Day after"]},{l:"Guests",o:["1","2","3","4"]}],btn:"Reserve my mat",done:"See you at 7 AM in the courtyard ✓"},
+  {k:"book",icon:"cab",title:"Book a cab",line:"Airport, station, Wagah",go:"Book",lead:"Reception arranges a trusted driver.",fields:[{l:"Where to?",p:"Golden Temple, airport…"},{l:"When",t:"time",v:"10:00"}],btn:"Request cab",done:"Reception will confirm your cab ✓"},
+  {k:"list",icon:"map",title:"Explore Amritsar",line:"Golden Temple & more",go:"See",lead:"Ask reception and we'll book the cab.",items:[["🛕","Golden Temple (Harmandir Sahib)","Open all day and night · langar for everyone"],["🌳","Jallianwala Bagh","Next to the Golden Temple"],["🏛️","Partition Museum","Town Hall"],["🇮🇳","Attari–Wagah Border ceremony","Every evening · leave early"]],btn:"Plan my day with reception",done:"Reception will call your room ✓"},
+  {k:"book",icon:"book",title:"Wake-up call",line:"Reception calls your room",go:"Set",fields:[{l:"Time",t:"time",v:"07:00"}],btn:"Set wake-up call",done:"Wake-up call set ✓"},
+  {k:"book",icon:"room",title:"Late checkout",line:"Ask for more time",go:"Ask",fields:[{l:"Leave by",o:["1 pm","2 pm","3 pm","Evening"]}],btn:"Send request",done:"Reception will confirm ✓"},
+  {k:"review",title:"Rate your stay",line:"Before you leave",go:"Rate",ask:"How was your stay with us?"},
+  {k:"feedback",title:"Tell the manager",line:"Anything not right?",go:"Write"},
+  {k:"call",title:"Call reception",line:"24 hours",go:"Call",who:"reception"}],
+ menu:[
+  {cat:"Breakfast",items:[{n:"Amritsari kulcha with chole",d:"The city's classic",p:350,v:1,e:"🫓"},{n:"Masala omelette & toast",p:280,v:false,e:"🍳"},{n:"Fresh fruit platter",p:300,v:1,img:"../../rhino/img/salad.jpg"}]},
+  {cat:"All day",items:[{n:"Dal makhani & butter naan",p:520,v:1,e:"🍛"},{n:"Amritsari fish",d:"Gram flour, ajwain",p:690,v:false,img:"../../rhino/img/kebab.jpg"},{n:"Butter chicken & rice",p:720,v:false,img:"../../rhino/img/biryani.jpg"},{n:"Club sandwich",p:420,v:1,img:"../../rhino/img/sandwich.jpg"}]},
+  {cat:"Drinks",items:[{n:"Masala chai",p:120,v:1,e:"☕"},{n:"Sweet lassi",d:"In a tall glass",p:180,v:1,img:"../../rhino/img/shakes.jpg"},{n:"Fresh lime soda",p:150,v:1,e:"🍋"}]}]
+};
+</script>
+<script src="../qrcode.js"></script><script src="../kit.js"></script>
+</body></html>

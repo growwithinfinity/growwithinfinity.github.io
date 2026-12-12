@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grain by Elgin – demo</title><meta name="robots" content="noindex"><meta name="theme-color" content="#1c1a16">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{--bg:#1c1a16;--card:rgba(22,20,16,.58);--card2:#3a3226;--ink:#efe7d8;--acc:#b8995a;--acc2:#d9bd7e;--line:rgba(184,153,90,.24);
+  --head:"Cinzel Decorative",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--thead:"Cinzel Decorative",Georgia,serif;--tw:400;--tt:uppercase;--tls:.04em;--h1s:50px;--h1ls:.08em;--r:4px;--pink:#1c1a16}
+.pane h3,.pane h4{font-family:"DM Sans",sans-serif}
+</style></head><body><div id="app"></div>
+<script>
+window.DEMO={id:"grain",name:"Grain by Elgin",eyebrow:"The Elgin Hospitality",h1:"Grain",sub:"All-day bistro & bar · Amritsar",status:"Open now · kitchen till late",
+ slides:[{src:"../../elgin/h1.webp",label:"The Bar"},{src:"../../elgin/h2.webp",label:"The Assembly Hall"},{src:"../../elgin/h3.webp",label:"Candlelit Evenings"}],
+ offer:{tag:"Tonight",text:"Live music from 8 pm · 2 mocktails at the price of 1 till 7 pm"},
+ prizes:["10% off","Try again","Free dessert","Free mocktail","Try again","5% off"],
+ services:[
+  {k:"menu",title:"Menu & order",line:"Order from table 7",small:"Goes straight to the kitchen",go:"Order",hl:1,table:"Table 7"},
+  {k:"review",title:"Review us on Google",line:"10 seconds, 5 stars",go:"Rate"},
+  {k:"insta",title:"Follow on Instagram",line:"All Elgin venues",go:"Follow",accounts:[
+    {name:"Grain by Elgin",handle:"@grainbyelgin",url:"https://www.instagram.com/grainbyelgin/"},
+    {name:"The Governor House",handle:"@thegovernorhousebyelgin",url:"https://www.instagram.com/thegovernorhousebyelgin/"},
+    {name:"Elgin Café",handle:"@elgin_cafe",url:"https://www.instagram.com/elgin_cafe/"},
+    {name:"Lord Elgin Bar",handle:"@lordelginbar",url:"https://www.instagram.com/lordelginbar/"}]},
+  {k:"wifi",title:"Free Wi-Fi",line:"Scan or copy password",go:"Join",ssid:"Grain_Guest",pass:"demo-wifi-123"},
+  {k:"book",title:"Reserve a table",line:"Birthdays, dates, groups",go:"Book",title2:"",lead:"The restaurant confirms on WhatsApp.",fields:[{l:"Date",t:"date"},{l:"Time",t:"time",v:"20:00"},{l:"Guests",o:["2","4","6","8+"]},{l:"Occasion",p:"Birthday, anniversary…"}],btn:"Request table"},
+  {k:"game",title:"Play while you wait",line:"Spin or scratch to win",go:"Play"},
+  {k:"pay",title:"Pay the bill",line:"Any UPI app",go:"Pay",hint:"Bill amount"},
+  {k:"feedback",title:"Tell the manager",line:"Privately, not on Google",go:"Write"},
+  {k:"map",title:"Find us",line:"Directions in Google Maps",go:"Map",icon:"map"}],
+ menu:[
+  {cat:"Small plates",items:[{n:"Truffle fries",d:"Parmesan, herbs",p:345,v:1,e:"🍟"},{n:"Paneer tikka skewers",d:"Charred, mint chutney",p:425,v:1,img:"../../rhino/img/kebab.jpg"},{n:"Chicken malai tikka",d:"Cream, cardamom",p:495,v:false,img:"../../rhino/img/kebab.jpg"}]},
+  {cat:"Mains",items:[{n:"Wood-fired margherita",d:"San Marzano, basil",p:545,v:1,img:"../../rhino/img/pizza.jpg"},{n:"Grain bowl",d:"Quinoa, roasted veg, tahini",p:475,v:1,img:"../../rhino/img/salad.jpg"},{n:"Dum chicken biryani",d:"Slow-cooked, raita",p:595,v:false,img:"../../rhino/img/biryani.jpg"}]},
+  {cat:"Drinks",items:[{n:"Cold brew",d:"18-hour steep",p:245,v:1,e:"🧊"},{n:"Virgin mojito",d:"Mint, lime, soda",p:265,v:1,e:"🍹"},{n:"Mango lassi",d:"Thick, chilled",p:225,v:1,img:"../../rhino/img/shakes.jpg"}]},
+  {cat:"Desserts",items:[{n:"Warm brownie",d:"Vanilla ice cream",p:325,v:1,e:"🍫"},{n:"Phirni",d:"Saffron, pistachio",p:245,v:1,e:"🍮"}]}]
+};
+</script>
+<script src="../qrcode.js"></script><script src="../kit.js"></script>
+</body></html>

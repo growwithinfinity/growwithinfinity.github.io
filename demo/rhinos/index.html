@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rhino's Gym – demo</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0d1b24">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css">
+<style>
+@font-face{font-family:Arvo;src:url(../../rhino/Arvo-700.woff2) format("woff2");font-weight:700}
+:root{--bg:#0b1820;--card:rgba(13,30,40,.62);--card2:#16465a;--ink:#eaf4f7;--soft:rgba(234,244,247,.75);--faint:rgba(234,244,247,.5);--acc:#4fb3c9;--acc2:#8fd8e8;--line:rgba(79,179,201,.28);
+  --head:Arvo,Georgia,serif;--body:Poppins,system-ui,sans-serif;--h1w:700;--h1s:46px;--h1ls:.01em;--r:14px;--gor:99px;--pink:#0b1820;
+  --veil:linear-gradient(180deg,rgba(6,14,19,.2),rgba(6,14,19,.1) 30%,rgba(6,14,19,.55) 80%,rgba(6,14,19,.9))}
+.logo{width:96px;height:96px;background:#fff;padding:6px}
+.art{position:absolute;inset:0;background:radial-gradient(70% 45% at 80% 8%,#1d6f86 0%,transparent 60%),radial-gradient(60% 40% at 10% 60%,#123f55 0%,transparent 60%),linear-gradient(170deg,#0e2430,#07121a)}
+.art i{position:absolute;left:-30%;width:160%;height:2px;background:linear-gradient(90deg,transparent,rgba(143,216,232,.9),transparent);filter:blur(.5px);transform:rotate(-18deg);animation:streak 7s linear infinite;opacity:.0}
+.art i:nth-child(1){top:18%;animation-delay:0s}.art i:nth-child(2){top:38%;animation-delay:2.3s;height:1px}.art i:nth-child(3){top:62%;animation-delay:4.6s}.art i:nth-child(4){top:80%;animation-delay:1.2s;height:1px}
+@keyframes streak{0%{transform:translateX(-30%) rotate(-18deg);opacity:0}15%{opacity:.8}60%{opacity:.5}100%{transform:translateX(30%) rotate(-18deg);opacity:0}}
+.art b{position:absolute;right:-60px;top:12%;width:340px;height:340px;background:url(../../rhino/img/logo.png) center/contain no-repeat;opacity:.06;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(18px) rotate(3deg)}}
+</style></head><body><div id="app"></div>
+<script>
+window.DEMO={id:"rhinos",name:"Rhino's Gym",eyebrow:"Strength · Muscle · Transformation",h1:"Rhino's <em>Gym</em>",sub:"D-Block, Ranjit Avenue, Amritsar",status:"Open now · 6 AM – 11 PM",
+ logo:'<img src="../../rhino/img/logo.png" alt="Rhino\'s Gym">',
+ art:'<div class="art"><i></i><i></i><i></i><i></i><b></b></div>',
+ offer:{tag:"New",text:"The Comeback Deal: come 70 days out of 90 and get ₹3,000 back"},
+ prizes:["Free protein shake","Try again","1 free PT session","Rhino's shaker","Try again","₹150 café credit"],
+ services:[
+  {k:"list",icon:"plans",title:"Membership plans",line:"Trial, monthly, yearly",go:"See",hl:1,lead:"Join at the reception or ask for a free trial.",
+   items:[["⚡","3-day trial","Try the full gym","₹600"],["🧳","10 days","For travellers","₹2,100"],["📅","1 month","₹150 café credit","₹5,100"],["🔥","3 months","2–3 days free PT + shaker","₹9,200"],["💪","6 months","₹150/month café credit","₹11,400"],["👥","6 months · group of 3+","Per person","₹9,300"],["🏆","1 year","13 months + gym bag","₹17,500"]],btn:"Book a free visit",done:"The gym will call you to fix a time ✓"},
+  {k:"review",title:"Review us on Google",line:"4.5 ★ from 209 members",go:"Rate"},
+  {k:"insta",title:"Follow on Instagram",line:"@rhinosgym.amritsar",go:"Follow",accounts:[{name:"Rhino's Gym",handle:"@rhinosgym.amritsar",url:"https://www.instagram.com/rhinosgym.amritsar/"}]},
+  {k:"menu",title:"Nutrition Treat café",line:"Shakes, salads, protein meals",go:"Order",title2:"",table:"the gym floor",send:"Send order to café",readyText:"Ready at the café counter",note:"Real Nutrition Treat menu. This demo does not send orders.",
+   icon:"menu"},
+  {k:"bmi",title:"Check your BMI",line:"Free, takes 5 seconds",go:"Check"},
+  {k:"wifi",title:"Gym Wi-Fi",line:"Scan to join",go:"Join",ssid:"Rhinos_Gym",pass:"demo-wifi-123"},
+  {k:"book",icon:"book",title:"Book a trainer",line:"Personal training slots",go:"Book",lead:"A trainer confirms your slot on WhatsApp.",fields:[{l:"Goal",o:["Fat loss","Muscle gain","Strength","General fitness"]},{l:"Preferred time",o:["6–8 AM","8–11 AM","4–7 PM","7–10 PM"]}],btn:"Request trainer"},
+  {k:"pay",title:"Pay fees",line:"Any UPI app",go:"Pay",hint:"Fee amount"},
+  {k:"game",title:"Spin & win",line:"Shaker, café credit, free PT",go:"Play"},
+  {k:"feedback",title:"Tell the owner",line:"Goes straight to the owner",go:"Write"}],
+ menu:[
+  {cat:"Shakes",items:[{n:"Protein Shake",d:"High protein",p:150,v:1,img:"../../rhino/img/shakes.jpg"},{n:"Protein Shake with Peanut, Oats & Banana",d:"Post-workout favourite",p:190,v:1,img:"../../rhino/img/shakes.jpg"},{n:"Cold Coffee Shake",p:120,v:1,img:"../../rhino/img/shakes.jpg"}]},
+  {cat:"Salads",items:[{n:"Protein Salad",p:200,v:1,img:"../../rhino/img/salad.jpg"},{n:"Chicken Protein Salad",p:300,v:false,img:"../../rhino/img/salad.jpg"}]},
+  {cat:"Sandwiches",items:[{n:"Paneer Tikka Sandwich",p:270,v:1,img:"../../rhino/img/sandwich.jpg"},{n:"Chicken Tikka Sandwich",p:240,v:false,img:"../../rhino/img/sandwich.jpg"}]},
+  {cat:"Meals",items:[{n:"Butter Chicken (Fat Free)",p:350,v:false,img:"../../rhino/img/kebab.jpg"},{n:"Chicken Biryani",d:"Takes about 20 min",p:310,v:false,img:"../../rhino/img/biryani.jpg"},{n:"Veg Protein Soup",p:160,v:1,img:"../../rhino/img/soup.jpg"}]}]
+};
+DEMO.services[3].title="Nutrition Treat café";
+</script>
+<script src="../qrcode.js"></script><script src="../kit.js"></script>
+</body></html>
