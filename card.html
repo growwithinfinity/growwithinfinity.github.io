@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/cardstand.css">
 </head>
-<body>
+<body class="cs">
 <nav class="cs-switch" aria-label="Card or stand"><a href="card.html" aria-current="page">Smart Card</a><a href="stand.html">A4 Stand</a></nav>
 <div class="obj" id="obj">
   <!-- FRONT: tap + big QR -->
@@ -158,11 +158,11 @@
 
 <script>
 (function(){
-  var L={phone:{x:.1,y:.02,s:1.3},front:{x:-.33,y:.3,s:.58,rx:42,rz:-12}}, R={phone:{x:-.1,y:.02,s:1.3},front:{x:.33,y:.3,s:.58,rx:42,rz:12}};
-  var Lm={phone:{x:.12,y:0,s:1.05},front:{x:-.3,y:.34,s:.42,rx:42,rz:-12}}, Rm={phone:{x:-.12,y:0,s:1.05},front:{x:.3,y:.34,s:.42,rx:42,rz:12}};
-  var payL={phone:{x:-.1,y:.02,s:1.3},back:{x:.33,y:.3,s:.58,rx:42,rz:12}}, payM={phone:{x:-.12,y:0,s:1.05},back:{x:.3,y:.34,s:.42,rx:42,rz:12}};
+  var L={phone:{x:.12,y:.02,s:1.6},front:{x:-.27,y:.26,s:.82,rx:40,rz:-12}}, R={phone:{x:-.12,y:.02,s:1.6},front:{x:.27,y:.26,s:.82,rx:40,rz:12}};
+  var Lm={phone:{x:.1,y:.02,s:1.3},front:{x:-.28,y:.36,s:.5,rx:40,rz:-12}}, Rm={phone:{x:-.1,y:.02,s:1.3},front:{x:.28,y:.36,s:.5,rx:40,rz:12}};
+  var payL={phone:{x:-.12,y:.02,s:1.6},back:{x:.27,y:.26,s:.82,rx:40,rz:12}}, payM={phone:{x:-.1,y:.02,s:1.3},back:{x:.28,y:.36,s:.5,rx:40,rz:12}};
   window.PAGE={
-    key:"card", service:"the Infinity Smart Card", stepVh:190, ease:.06, snap:true,
+    key:"card", service:"the Infinity Smart Card", stepVh:190, ease:.09, snap:true, split:.38,
     moreEyebrow:"Also from Infinity", contactTitle:"Get cards <em>for your business.</em>",
     scene:[
       {front:{x:-.16,y:-.16,s:1.05,rx:20,ry:-16,rz:-6},back:{x:.02,y:.24,s:.95,rx:22,ry:-10,rz:6},phone:{x:.36,y:.02,s:1.1,rz:5}},
@@ -177,7 +177,7 @@
     sceneM:[
       {front:{x:-.08,y:.06,s:.62,rx:20,rz:-6},back:{x:.06,y:.34,s:.55,rx:22,rz:6}},
       Rm, Lm, Rm,
-      {phone:{x:-.24,y:.04,s:.85},front:{x:-.38,y:.38,s:.3,rx:42,rz:-12},kds:{x:.26,y:-.06,s:.42}},
+      {kds:{x:0,y:-.3,s:.66},phone:{x:-.18,y:.2,s:.8},front:{x:.24,y:.26,s:.4,rx:30,rz:10}},
       Lm, payM, Lm, Rm, Lm,
       {front:{x:0,y:-.2,s:.7,rx:8},back:{x:0,y:.26,s:.7,rx:8}},
       Rm
@@ -195,7 +195,7 @@
         // tap gesture: phone dips onto the card and comes back
         var ph=$("ph"), dir=[0,1,-1,1,-1,-1,1,-1,1,-1][i]||1;
         var pull=0; if(tapStep){pull=el<.5?0:el<1.1?s.smooth((el-.5)/.6):el<1.6?1:el<2.2?1-s.smooth((el-1.6)/.6):0;}
-        ph.style.transform=pull?"translate("+(dir*70*pull).toFixed(1)+"px,"+(110*pull).toFixed(1)+"px) rotate("+(dir*14*pull).toFixed(2)+"deg) scale("+(1-.06*pull).toFixed(3)+")":"";
+        var mm=(!s.wide&&i===4);ph.style.transform=pull?"translate("+((mm?90:dir*70)*pull).toFixed(1)+"px,"+((mm?10:110)*pull).toFixed(1)+"px) rotate("+(dir*14*pull).toFixed(2)+"deg) scale("+(1-.06*pull).toFixed(3)+")":"";
         var cardName=CARD[i]||"front"; D.querySelector("[data-o=front]").classList.toggle("pulse",tapStep&&cardName==="front"&&el>.9&&el<2);
         D.querySelector("[data-o=back]").classList.toggle("pulse",tapStep&&cardName==="back"&&el>.9&&el<2);
         on("bn",tapStep&&el>1&&el<2.1);

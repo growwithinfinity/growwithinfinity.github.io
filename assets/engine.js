@@ -145,8 +145,8 @@
     boxes=steps.map(function(s,i){
       var pos=s.pos,b,cb=contentBottom(panels[i]),bottom=short?H-10:H-56;
       if(wide){
-        if(pos==="left")b={x0:W*.5,x1:W-96,y0:84,y1:H-52};
-        else if(pos==="right")b={x0:40,x1:W*.5,y0:84,y1:H-52};
+        if(pos==="left")b={x0:W*(P.split||.5),x1:W-96,y0:84,y1:H-52};
+        else if(pos==="right")b={x0:40,x1:W*(1-(P.split||.5)),y0:84,y1:H-52};
         else if(pos==="top")b={x0:60,x1:W-96,y0:cb+16,y1:bottom+6};
         else b={x0:0,x1:W,y0:70,y1:H-40};
       }else{

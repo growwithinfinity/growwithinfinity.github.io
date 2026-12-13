@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/cardstand.css">
 </head>
-<body>
+<body class="cs">
 <nav class="cs-switch" aria-label="Card or stand"><a href="card.html">Smart Card</a><a href="stand.html" aria-current="page">A4 Stand</a></nav>
 <div class="obj" id="obj">
   <div class="o a4" data-o="stand">
@@ -114,7 +114,7 @@
 
 <script>
 window.PAGE={
-  key:"stand", service:"the Infinity A4 stand", stepVh:190, ease:.06, snap:true,
+  key:"stand", service:"the Infinity A4 stand", stepVh:190, ease:.09, snap:true, split:.38,
   moreEyebrow:"Also from Infinity", contactTitle:"Get a stand <em>for your counter.</em>",
   scene:[
     {stand:{x:-.18,y:.02,s:1.05,ry:18,rx:4},phone:{x:.24,y:.02,s:.82,rz:5}},
@@ -130,15 +130,15 @@ window.PAGE={
     {stand:{x:-.2,y:.04,s:.85,ry:16},phone:{x:.22,y:0,s:.7,rz:4}}
   ],
   sceneM:[
-    {stand:{x:-.08,y:.22,s:.62,ry:14},phone:{x:.28,y:.24,s:.4,rz:5}},
-    {stand:{x:-.12,y:.24,s:.64,ry:12},phone:{x:.26,y:.26,s:.42,rz:3}},
-    {stand:{x:-.12,y:.24,s:.64,ry:12},phone:{x:.26,y:.26,s:.42,rz:3}},
-    {stand:{x:-.12,y:.24,s:.64,ry:12},phone:{x:.26,y:.26,s:.42,rz:3}},
-    {stand:{x:-.12,y:.24,s:.64,ry:12},phone:{x:.26,y:.26,s:.42,rz:3}},
-    {stand:{x:-.12,y:.24,s:.64,ry:12},phone:{x:.22,y:.28,s:.42,rz:-8}},
-    {stand:{x:0,y:.26,s:.66,ry:-20}},
-    {stand:{x:0,y:.26,s:.66,ry:26}},
-    {photo:{x:0,y:.26,s:.78}},
+    {stand:{x:-.14,y:.08,s:.84,ry:14},phone:{x:.27,y:.12,s:.6,rz:5}},
+    {stand:{x:-.16,y:.08,s:.84,ry:12},phone:{x:.26,y:.12,s:.62,rz:3}},
+    {stand:{x:-.16,y:.08,s:.84,ry:12},phone:{x:.26,y:.12,s:.62,rz:3}},
+    {stand:{x:-.16,y:.08,s:.84,ry:12},phone:{x:.26,y:.12,s:.62,rz:3}},
+    {stand:{x:-.16,y:.08,s:.84,ry:12},phone:{x:.26,y:.12,s:.62,rz:3}},
+    {stand:{x:-.16,y:.08,s:.84,ry:12},phone:{x:.26,y:.12,s:.62,rz:-8}},
+    {stand:{x:0,y:.06,s:.95,ry:-20}},
+    {stand:{x:0,y:.06,s:.95,ry:26}},
+    {photo:{x:0,y:.06,s:1}},
     {stand:{x:-.1,y:.3,s:.55,ry:16},phone:{x:.24,y:.3,s:.4,rz:4}}
   ],
   tick:(function(){
