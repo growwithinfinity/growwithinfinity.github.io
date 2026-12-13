@@ -168,3 +168,6 @@
 /* v4: no white sheen on the cards (looked like haze) */
 .gcard::after,.scard::after{display:none!important}
 .a4::after{background:none!important}
+
+/* stand: tile being tapped */
+.a4 .tile.tap{box-shadow:0 0 0 3px #f0b23a,0 0 0 9px rgba(240,178,58,.3),0 0 30px rgba(240,178,58,.6)}

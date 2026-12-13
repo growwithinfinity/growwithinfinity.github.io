@@ -15,8 +15,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2f0ec'/%3E%3Cpath d='M20 22c-6 0-10 4.5-10 10s4 10 10 10c8 0 16-20 24-20 6 0 10 4.5 10 10s-4 10-10 10c-8 0-16-20-24-20z' fill='none' stroke='%230d0c0b' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Lora:wght@400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=4">
-<link rel="stylesheet" href="assets/cardstand.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/cardstand.css?v=5">
 </head>
 <body class="cs">
 <nav class="cs-switch" aria-label="Card or stand"><a href="card.html">Smart Card</a><a href="stand.html" aria-current="page">A4 Stand</a></nav>
@@ -34,7 +34,7 @@
     <div class="base"></div><div class="ripples"><i></i><i></i><i></i></div>
   </div>
   <div class="o photo" data-o="photo"><img src="assets/rhino-stand.jpg" alt="Rhino's Gym A4 stand by Infinity"><span>Real work: Rhino's Gym, Amritsar</span></div>
-  <div class="o phone" data-o="phone"><div class="bezel"><div class="screen" id="ps">
+  <div class="o pwrap" data-o="phone"><div class="phone" id="ph"><div class="bezel"><div class="screen" id="ps">
     <div class="scr lock on" data-s="lock"><div class="time">10:24</div><div class="date">Friday, 12 December</div>
       <div class="banner" id="bn"><div class="bi"><svg><use href="#nfc"/></svg></div><div><b>NFC tag</b><span>Open yourbusiness.in?</span></div></div>
       <div class="hint"><svg><use href="#nfc"/></svg>Scan a code or tap the stand</div></div>
@@ -59,7 +59,7 @@
     <div class="scr" data-s="links" style="background:linear-gradient(170deg,#eaf4f7,#cfe3ea)"><div class="sb"><span>10:24</span><span>100%</span></div>
       <div class="body" style="align-items:center;text-align:center;gap:8px"><div class="av" style="width:50px;height:50px;font-size:20px;margin-top:4px;background:#0e1a22;color:#8fd8e8">Y</div><b style="font:600 13px var(--sans)">Your Business</b><span class="tiny" style="margin-top:-4px">Opened by tapping the stand</span>
       <div class="links" style="align-self:stretch" id="lk"><a>★ Review us on Google</a><a>Instagram</a><a>Menu &amp; order</a><a>Pay by UPI</a><a>Wi-Fi</a><a>Chat on WhatsApp</a></div></div></div>
-  </div></div><div class="glare"></div></div>
+  </div></div><div class="glare"></div></div></div>
 </div>
 
 <main class="panels">
@@ -145,20 +145,29 @@ window.PAGE={
     var D=document,cur=-1,t0=0,$=function(id){return D.getElementById(id);};
     return function(s){
     var i=s.i,now=performance.now(); if(i!==cur){cur=i;t0=now;} var f=(now-t0)/1000;
+    // the phone travels to tile i (1-4) or to the middle of the stand (5), taps, then comes back
+    var ph=$("ph"),tgt=i>=1&&i<=4?$("t"+i):(i===5?D.querySelector("[data-o=stand] .tiles"):null),pull=0;
+    if(tgt){pull=f<.3?0:f<1.1?s.smooth((f-.3)/.8):f<2?1:f<2.7?1-s.smooth((f-2)/.7):0;}
+    if(pull>0){var o=D.querySelector("[data-o=phone]").getBoundingClientRect(),r=tgt.getBoundingClientRect(),sc=o.width/250||1;
+      var dx=(r.left+r.width/2)-(o.left+o.width/2),dy=(r.top+r.height/2)-(o.top+o.height*.32);
+      ph.style.transform="translate("+(dx/sc*pull).toFixed(1)+"px,"+(dy/sc*pull).toFixed(1)+"px) scale("+(1-.42*pull).toFixed(3)+") rotate("+(-8*pull).toFixed(2)+"deg)";
+      ph.style.zIndex=5;}
+    else ph.style.transform="";
+    for(var q=1;q<=4;q++)$("t"+q).classList.toggle("tap",i===q&&f>.9&&f<2.1);
     var map=["lock","review","ig","menu","pay","links","links","links","links"];
-    var scr=map[Math.min(i,map.length-1)]; if(i>=1&&i<=4&&f<1)scr="lock"; if(i===5&&f<1.6)scr="lock"; s.show($("ps"),scr);
+    var scr=map[Math.min(i,map.length-1)]; if(i>=1&&i<=5&&f<2.2)scr="lock"; s.show($("ps"),scr);
     for(var k=1;k<=4;k++)$("t"+k).classList.toggle("hot",i===k);
-    D.querySelector("[data-o=stand]").classList.toggle("pulse",i===5&&f>.4&&f<1.8);
-    $("bn").classList.toggle("on",(i>=1&&i<=4&&f>.3&&f<1.1)||(i===5&&f>.8&&f<1.7));
-    var g=f-1.2, sv=D.querySelectorAll("#stars svg"),n=i===1?Math.max(0,Math.min(5,Math.floor(g/.28))):0;[].forEach.call(sv,function(e,j){e.style.opacity=j<n?1:.25;});
+    D.querySelector("[data-o=stand]").classList.toggle("pulse",i===5&&f>1&&f<2.2);
+    $("bn").classList.toggle("on",i>=1&&i<=5&&f>1.1&&f<2.3);
+    var g=f-2.4, sv=D.querySelectorAll("#stars svg"),n=i===1?Math.max(0,Math.min(5,Math.floor(g/.28))):0;[].forEach.call(sv,function(e,j){e.style.opacity=j<n?1:.25;});
     $("post").textContent=i===1&&g>2.2?"Posted on Google ✓":"Post";
     var fl=i===2&&g>1.2;$("fb").textContent=fl?"Following ✓":"Follow";$("fb").classList.toggle("done",fl);$("fc").textContent=fl?"5,021":"5,020";
     $("cart").classList.toggle("on",i===3&&g>1);$("kit").classList.toggle("on",i===3&&g>2.4);
     var pd=i===4&&g>1.6;$("pok").style.display=pd?"grid":"none";$("pb").style.display=pd?"none":"block";
-    var links=D.querySelectorAll("#lk a"),hot=i===5&&f>2?Math.floor((f-2)/.7)%links.length:-1;[].forEach.call(links,function(a,j){a.style.background=j===hot?"#0e1a22":"#fff";a.style.color=j===hot?"#fff":"#111";});
+    var links=D.querySelectorAll("#lk a"),hot=i===5&&f>2.8?Math.floor((f-2.8)/.7)%links.length:-1;[].forEach.call(links,function(a,j){a.style.background=j===hot?"#0e1a22":"#fff";a.style.color=j===hot?"#fff":"#111";});
   };})()
 };
 </script>
-<script src="assets/engine.js?v=4"></script>
+<script src="assets/engine.js?v=5"></script>
 </body>
 </html>
