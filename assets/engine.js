@@ -34,7 +34,8 @@
     {k:"upi",href:"upi-qr.html",t:"UPI QR codes",d:"Branded payment standees for your counter.",ic:"rupee"},
     {k:"receipts",href:"ai-receipts.html",t:"AI receipts",d:"Bills on the phone, sorted by AI.",ic:"receipt"},
     {k:"nfcauto",href:"nfc-automation.html",t:"NFC automation tags",d:"Wi-Fi, contacts, check-ins and workflows.",ic:"nfc"},
-    {k:"allinone",href:"all-in-one-nfc.html",t:"All-in-one NFC",d:"One tag that opens everything you share.",ic:"grid"}
+    {k:"allinone",href:"all-in-one-nfc.html",t:"All-in-one NFC",d:"One tag that opens everything you share.",ic:"grid"},
+    {k:"card",href:"card.html",t:"Smart Card & A4 Stand",d:"Everything one card or stand can do.",ic:"nfc"}
   ];
   function ico(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';}
   var INF_VB="-6 -6 252 93.5";
