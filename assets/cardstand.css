@@ -171,3 +171,22 @@
 
 /* stand: tile being tapped */
 .a4 .tile.tap{box-shadow:0 0 0 3px #f0b23a,0 0 0 9px rgba(240,178,58,.3),0 0 30px rgba(240,178,58,.6)}
+
+/* ===== card v5: one page with options ===== */
+.opts{display:grid;gap:7px;align-self:stretch}
+.opt{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e9e3d6;border-radius:13px;padding:8px 10px;font:600 11.5px/1.2 var(--sans);color:#1b1b1b;transition:transform .2s,background .25s,box-shadow .25s}
+.opt i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-style:normal;font-size:15px;color:#fff}
+.opt small{display:block;font:400 9px/1.2 var(--sans);color:#888;margin-top:2px}
+.opt.press{transform:scale(.96);background:#1c1b19;color:#fff;box-shadow:0 0 0 3px rgba(201,152,46,.5)}
+.opt.press small{color:#ddd}
+.i-g{background:#fff!important;box-shadow:inset 0 0 0 1px #e3e3e3}
+.i-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.i-fb{background:#1877f2}.i-wa{background:#25d366}.i-wf{background:#1a73e8}.i-vc{background:#37474f}
+.gpost{border:1px solid #e6e6e6;border-radius:14px;padding:12px}
+.gstars{display:flex;gap:5px;color:#E8A91B}
+.notice{font:600 11px/1.35 var(--sans);background:#fff4e5;color:#8a4b00;border-radius:12px;padding:9px 10px;opacity:0;transform:translateY(6px);transition:.4s}.notice.on{opacity:1;transform:none}
+.fbh{background:#1877f2;color:#fff;padding:44px 14px 12px;font:600 12px var(--sans)}
+.fbc{height:70px;background:linear-gradient(135deg,#e9cf8f,#b98a2b)}
+.chatlist{display:grid}.chatlist div{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #f0f0f0;font:400 10px/1.3 var(--sans);color:#666;transition:background .4s}
+.chatlist b{display:block;font:600 11.5px var(--sans);color:#111}.chatlist .av{width:34px;height:34px;font-size:12px}
+.chatlist div.new{background:#e7f8ee}.chatlist .st{box-shadow:0 0 0 2px #25d366}
