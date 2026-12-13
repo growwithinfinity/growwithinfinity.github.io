@@ -88,7 +88,7 @@
     '<footer class="foot"><span><span class="f-x">1313, B-Block, New Amritsar, GT Road, </span>Amritsar &nbsp;&middot;&nbsp; +91 79864 04564<span class="f-x"> &nbsp;&middot;&nbsp; '+MAIL+'</span></span></footer>'+
     '<a class="wa-fab" href="'+WA+'" target="_blank" rel="noopener" aria-label="Chat with Infinity on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg><span>Chat with us</span></a>'+
     '<div class="track" id="track"></div>');
-  D.getElementById("track").style.height="calc("+(n*115)+"vh)";
+  D.getElementById("track").style.height="calc("+(n*(P.stepVh||115))+"vh)";
   D.getElementById("track").style.minHeight=(n*700)+"px";
 
   // ---------- sample QR codes (decorative, they do not scan) ----------
@@ -184,7 +184,13 @@
   function maxScroll(){return D.documentElement.scrollHeight-window.innerHeight;}
   function readScroll(){var m=maxScroll();progress=m>0?clamp(window.pageYOffset/m,0,1):0;}
   function stepTarget(i){return i>=n-1?1:(i+.36)/n;}
-  function go(i,instant){window.scrollTo({top:stepTarget(i)*maxScroll(),behavior:(instant||reduce)?"auto":"smooth"});}
+  function go(i,instant){snapK=i;snapY=stepTarget(i)*maxScroll();window.scrollTo({top:stepTarget(i)*maxScroll(),behavior:(instant||reduce)?"auto":"smooth"});}
+  // optional layer snap: one small scroll moves exactly one step forward or back
+  var snapK=0,snapT=0,snapY=0;
+  if(P.snap){window.addEventListener("scroll",function(){clearTimeout(snapT);snapT=setTimeout(function(){
+    var m=maxScroll(),y=window.pageYOffset; if(m<=0||Math.abs(y-snapY)<6)return;
+    var f=clamp(y/m,0,1)*n-.36, k=Math.abs(f-snapK)>1.5?Math.round(f):snapK+(y>snapY?1:-1);
+    k=clamp(k,0,n-1); go(k); snapY=stepTarget(k)*m;},160);},{passive:true});}
 
   function cue(i){var a=i/n,L=1/n;return [i?a+.02*L:-1, i?a+.16*L:0, i<n-1?a+.56*L:9, i<n-1?a+.68*L:10];}
 
@@ -231,7 +237,7 @@
     if(ready&&!introStart)introStart=time;
     if(!reduce&&introStart)intro=clamp((time-introStart-120)/1500,0,1);
     var target=progress*n; if(target>n-.0001)target=n-.0001;
-    var gap=target-sceneT; if(Math.abs(gap)>0.0005)sceneT+=reduce?gap:gap*.115;
+    var gap=target-sceneT; if(Math.abs(gap)>0.0005)sceneT+=reduce?gap:gap*(P.ease||.115);
     paint(time); requestAnimationFrame(frame);
   }
 

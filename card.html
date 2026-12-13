@@ -7,186 +7,235 @@
 <meta name="description" content="One NFC card, up to three jobs: Google reviews, Instagram, digital menu and live ordering, WhatsApp, UPI payment, Wi-Fi, digital visiting card and more. Tap or scan, no app.">
 <meta name="theme-color" content="#f2f0ec">
 <meta property="og:title" content="Infinity Smart Card – everything one card can do">
-<meta property="og:description" content="Tap or scan: Google reviews, Instagram, menu, WhatsApp, UPI, Wi-Fi, visiting card. Infinity Technologies, Amritsar.">
+<meta property="og:description" content="Tap or scan: Google reviews, Instagram, menu with live ordering, WhatsApp, UPI, Wi-Fi, visiting card. Infinity Technologies, Amritsar.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://growwithinfinity.github.io/card.html">
 <meta property="og:image" content="https://growwithinfinity.github.io/og-nfc.jpg">
 <link rel="canonical" href="https://growwithinfinity.github.io/card.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2f0ec'/%3E%3Cpath d='M20 22c-6 0-10 4.5-10 10s4 10 10 10c8 0 16-20 24-20 6 0 10 4.5 10 10s-4 10-10 10c-8 0-16-20-24-20z' fill='none' stroke='%230d0c0b' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Lora:wght@400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Lora:wght@400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/cardstand.css">
 </head>
 <body>
 <nav class="cs-switch" aria-label="Card or stand"><a href="card.html" aria-current="page">Smart Card</a><a href="stand.html">A4 Stand</a></nav>
 <div class="obj" id="obj">
-  <!-- card front: 1 tap + 1 QR -->
-  <div class="o scard" data-o="front">
-    <div class="cl"><div class="hi">YOUR BUSINESS · AMRITSAR</div><h3>Tap or scan<br>for everything</h3><div class="tx">Reviews · Instagram · Menu · Pay</div></div>
-    <div class="chip"></div>
-    <div class="zone ztap"><svg><use href="#nfc"/></svg><b>TAP</b><span>1</span></div>
-    <div class="zone zqr"><div class="qrbox" data-qr="31"></div><b>SCAN</b><span>2</span></div>
+  <!-- FRONT: tap + big QR -->
+  <div class="o gcard" data-o="front">
+    <div class="cl"><div class="lg">Y</div><div class="hi">YOUR BUSINESS · AMRITSAR</div><h3>Tap or scan<br>for everything</h3><div class="tx">Reviews · Instagram · Menu · Pay</div></div>
+    <div class="tapz"><svg><use href="#nfc"/></svg>TAP HERE</div>
+    <div class="bigqr"><div class="q" data-qr="31"></div><b>SCAN ME</b></div>
     <div class="pw"><svg viewBox="-6 -6 252 93.5"><use href="#inf"/></svg>POWERED BY INFINITY</div>
+    <span class="num n1">1</span><span class="num n2">2</span>
     <div class="ripples"><i></i><i></i><i></i></div>
   </div>
-  <!-- card back: 1 more QR -->
-  <div class="o scard bk" data-o="back">
-    <div class="cl"><div class="hi">THE BACK OF THE CARD</div><h3>Scan &amp; Pay</h3><div class="tx">Any UPI app · GPay · PhonePe · Paytm</div><div class="ct">📞 98xxx xxxxx<br>📍 Ranjit Avenue, Amritsar</div></div>
-    <div class="zone zqr r"><div class="qrbox" data-qr="47"></div><b>SCAN</b><span>3</span></div>
+  <!-- BACK: one more big QR -->
+  <div class="o gcard bk" data-o="back">
+    <div class="cl"><div class="lg">Y</div><div class="hi">THE BACK OF THE CARD</div><h3>Scan &amp; Pay</h3><div class="tx">GPay · PhonePe · Paytm · any UPI</div><div class="ct">📞 98xxx xxxxx<br>📍 Ranjit Avenue, Amritsar<br>📸 @yourbusiness</div></div>
+    <div class="bigqr"><div class="q" data-qr="47"></div><b>SCAN TO PAY</b></div>
+    <span class="num n3">3</span>
   </div>
-  <div class="o phone" data-o="phone"><div class="bezel"><div class="screen" id="ps">
+  <!-- kitchen monitor -->
+  <div class="o monitor" data-o="kds"><div class="scrn">
+    <div class="kh"><span>Your Business · Kitchen screen</span><i>● LIVE</i></div><span class="bell" id="bell">🔔</span>
+    <div class="cols">
+      <div class="col"><b>🆕 NEW</b><div class="tk new" id="k1"><b>Table 4</b>1× Masala chai<br>1× Paneer sandwich<br><em>₹270 · just now</em><div class="bt">Accept</div></div></div>
+      <div class="col"><b>🔥 PREPARING</b><div class="tk" id="k2"><b>Table 4</b>1× Masala chai<br>1× Paneer sandwich<br><em>accepted</em><div class="bt">Mark ready</div></div></div>
+      <div class="col"><b>✅ READY</b><div class="tk rd" id="k3"><b>Table 4</b>1× Masala chai<br>1× Paneer sandwich<br><em>serve now</em><div class="bt">Served</div></div></div>
+    </div></div><div class="neck"></div><div class="foot"></div></div>
+  <!-- phone -->
+  <div class="o pwrap" data-o="phone"><div class="phone" id="ph"><div class="bezel"><div class="screen" id="ps">
     <div class="scr lock on" data-s="lock"><div class="time">10:24</div><div class="date">Friday, 12 December</div>
-      <div class="banner" id="bn"><div class="bi"><svg><use href="#nfc"/></svg></div><div><b>NFC tag</b><span>Open yourbusiness.in?</span></div></div>
+      <div class="banner" id="bn"><div class="bi"><svg><use href="#nfc"/></svg></div><div><b>NFC card</b><span>Opening your business…</span></div></div>
       <div class="hint"><svg><use href="#nfc"/></svg>Hold near the card</div></div>
     <div class="scr" data-s="review"><div class="sb"><span>10:24</span><span>100%</span></div><div class="url"><svg><use href="#lock"/></svg>g.page/r/your-business/review</div>
       <div class="body"><div class="row-x"><div class="av">Y</div><div><b>Your Business</b><small>Amritsar · Google</small></div></div><div class="tiny">Rate your visit</div>
-      <div style="display:flex;gap:6px;color:#E8A91B" id="stars"><svg width="28" height="28" fill="currentColor"><use href="#star"/></svg><svg width="28" height="28" fill="currentColor"><use href="#star"/></svg><svg width="28" height="28" fill="currentColor"><use href="#star"/></svg><svg width="28" height="28" fill="currentColor"><use href="#star"/></svg><svg width="28" height="28" fill="currentColor"><use href="#star"/></svg></div>
-      <div class="dr">Great food and quick service. Will come again!</div><div class="btn-s green" id="post" style="margin-top:auto">Post</div></div></div>
+      <div style="display:flex;gap:6px;color:#E8A91B" id="stars"><svg width="30" height="30" fill="currentColor"><use href="#star"/></svg><svg width="30" height="30" fill="currentColor"><use href="#star"/></svg><svg width="30" height="30" fill="currentColor"><use href="#star"/></svg><svg width="30" height="30" fill="currentColor"><use href="#star"/></svg><svg width="30" height="30" fill="currentColor"><use href="#star"/></svg></div>
+      <div class="typed" id="rtx"></div><div class="btn-s green" id="post" style="margin-top:auto">Post</div></div></div>
     <div class="scr" data-s="ig"><div class="sb"><span>10:24</span><span>100%</span></div>
-      <div class="body" style="padding-top:22px"><div class="row-x"><div class="av ig-av">Y</div><div><b>yourbusiness</b><small>Café · Amritsar</small></div></div>
+      <div class="body" style="padding-top:20px"><div class="row-x"><div class="av ig-av">Y</div><div><b>yourbusiness</b><small>Café · Amritsar</small></div></div>
       <div class="ig-st"><span><b id="fc">2,148</b>followers</span><span><b>312</b>posts</span><span><b>96</b>reels</span></div>
-      <div class="btn-s blue" id="fb">Follow</div><div class="ig-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="btn-s blue" id="fb">Follow</div>
+      <div class="feed" id="feed"><div class="fh"><i></i>yourbusiness · in their feed</div><div class="fi">🎉 20% off this weekend</div></div>
+      <div class="ig-grid" id="igg"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
     <div class="scr" data-s="menu"><div class="sb"><span>10:24</span><span>100%</span></div><div class="url"><svg><use href="#lock"/></svg>yourbusiness.in/menu · Table 4</div>
       <div class="body"><div class="menu-cat"><span class="on">Popular</span><span>Drinks</span><span>Snacks</span></div>
-      <div class="dish"><i></i><div><b>Masala chai</b><small>Ginger, cardamom</small></div><span class="p">₹60</span></div>
-      <div class="dish"><i></i><div><b>Paneer tikka sandwich</b><small>Grilled, mint chutney</small></div><span class="p">₹210</span></div>
-      <div class="dish"><i></i><div><b>Cold coffee</b><small>With ice cream</small></div><span class="p">₹140</span></div>
-      <div class="cart" id="cart"><span>2 items</span><span>Send to kitchen →</span></div>
-      <div class="kit" id="kit">👨‍🍳 Kitchen got your order · Table 4</div></div></div>
+      <div class="dish"><i></i><div><b>Masala chai</b><small>Ginger, cardamom</small></div><span class="add" id="a1">ADD</span></div>
+      <div class="dish"><i></i><div><b>Paneer sandwich</b><small>Grilled, mint chutney</small></div><span class="add" id="a2">ADD</span></div>
+      <div class="dish"><i></i><div><b>Cold coffee</b><small>With ice cream</small></div><span class="add">ADD</span></div>
+      <div class="cart" id="cart"><span id="cn">0 items</span><span>Send to kitchen →</span></div></div></div>
+    <div class="scr" data-s="status"><div class="sb"><span>10:24</span><span>100%</span></div><div class="url"><svg><use href="#lock"/></svg>yourbusiness.in/menu · Table 4</div>
+      <div class="body"><b style="font:600 14px var(--sans)">Your order</b><div class="dr" style="font-family:var(--sans)">1× Masala chai<br>1× Paneer sandwich</div>
+      <div class="stsx"><div id="s1">✅ Order received by the kitchen</div><div id="s2">👨‍🍳 Being prepared</div><div id="s3">🛎️ Ready, coming to your table</div></div></div></div>
     <div class="scr" data-s="wa"><div class="wa-head"><div class="av">Y</div><div><b>Your Business</b><span>online</span></div></div>
-      <div class="chat"><div class="msg me" id="m1">Hi! Is a table for 4 free at 8 pm?</div><div class="msg" id="m2">Yes! Booked for 4 at 8 pm 🙂 See you.<span class="auto">Your Business</span></div></div></div>
+      <div class="chat"><div class="msg me" id="m1">Hi! Is a table for 4 free at 8 pm?</div><div class="msg" id="m2">Yes! Booked for 4 at 8 pm 🙂 See you.<span class="auto">Your Business</span></div></div>
+      <div class="waIn"><span id="wtx"></span><b>➤</b></div></div>
     <div class="scr" data-s="pay"><div class="sb"><span>10:24</span><span>100%</span></div>
-      <div class="body" style="align-items:center;text-align:center;padding-top:30px"><div class="av" style="width:56px;height:56px;font-size:20px">Y</div><b style="font:600 14px var(--sans)">Paying Your Business</b><span class="tiny">yourbusiness@upi</span>
+      <div class="body" style="align-items:center;text-align:center;padding-top:30px"><div class="av" style="width:56px;height:56px;font-size:20px">Y</div><b style="font:600 14px var(--sans)">Paying Your Business</b><span class="tiny">yourbusiness@upi · name filled in</span>
       <div style="font:300 42px/1 var(--sans);margin:12px 0">₹ 450</div><div class="btn-s" id="pb" style="margin-top:auto">Pay ₹450</div>
       <div class="ok" id="pok" style="display:none"><i>✓</i><b>Paid ₹450</b><span>to Your Business</span></div></div></div>
     <div class="scr" data-s="wifi"><div class="sb"><span>10:24</span><span>100%</span></div>
       <div class="body" style="align-items:center;text-align:center;padding-top:34px"><div class="wf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.3a9.5 9.5 0 0 1 13 0M8.6 15.5a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg></div>
-      <b style="font:600 14px var(--sans)">Join “YourCafe_Guest”?</b><span class="tiny">Wi-Fi network from the card</span><div class="btn-s" id="wj" style="margin-top:auto;background:#1a73e8">Join</div>
-      <div class="ok" id="wok" style="display:none"><i style="background:#1a73e8">✓</i><b>Connected</b><span>No password typing</span></div></div></div>
+      <b style="font:600 14px var(--sans)">Join “YourCafe_Guest”?</b><span class="tiny">Wi-Fi from the card. No password typing.</span><div class="btn-s" id="wj" style="margin-top:auto;background:#1a73e8">Join</div>
+      <div class="ok" id="wok" style="display:none"><i style="background:#1a73e8">✓</i><b>Connected</b><span>YourCafe_Guest</span></div></div></div>
     <div class="scr" data-s="contact"><div class="sb"><span>10:24</span><span>100%</span></div>
       <div class="body" style="align-items:center;text-align:center;padding-top:26px"><div class="av" style="width:64px;height:64px;font-size:22px">RK</div><b style="font:600 15px var(--sans)">Rajesh Kumar</b><span class="tiny" style="margin-top:-6px">Owner · Kumar Electronics</span>
-      <div class="vc"><span>📞 Call</span><span>💬 WhatsApp</span><span>✉️ Email</span><span>📍 Map</span></div><div class="btn-s" id="sv" style="margin-top:auto">Save contact</div></div></div>
+      <div class="vc"><span>📞 Call</span><span>💬 WhatsApp</span><span>✉️ Email</span><span>📍 Map</span><span>🌐 Website</span><span>💳 Pay</span></div><div class="btn-s" id="sv" style="margin-top:auto">Save contact</div></div></div>
     <div class="scr" data-s="links" style="background:linear-gradient(170deg,#fbf8f0,#efe6cf)"><div class="sb"><span>10:24</span><span>100%</span></div>
-      <div class="body" style="align-items:center;text-align:center;gap:8px"><div class="av" style="width:50px;height:50px;font-size:20px;margin-top:4px">Y</div><b style="font:600 13px var(--sans)">Your Business</b>
-      <div class="links" style="align-self:stretch" id="lk"><a>🌐 Website</a><a>📍 Directions</a><a>▶️ YouTube</a><a>🎟️ Loyalty card</a><a>📅 Book a table</a><a>🎡 Spin &amp; win</a></div></div></div>
-    <div class="scr" data-s="paused"><div class="sb"><span>10:24</span><span>100%</span></div>
-      <div class="body" style="align-items:center;text-align:center;justify-content:center"><svg viewBox="-6 -6 252 93.5" style="width:70px;color:#1c1b19"><use href="#inf"/></svg><b style="font:600 15px var(--sans)">New link, same card</b><span class="tiny">Menu changed? Offer ended?<br>We update the link. The card stays.</span><div class="btn-s green">Updated ✓</div></div></div>
-  </div></div><div class="glare"></div></div>
+      <div class="body" style="align-items:center;text-align:center;gap:7px"><div class="av" style="width:46px;height:46px;font-size:18px;margin-top:2px">Y</div><b style="font:600 13px var(--sans)">Your Business</b>
+      <div class="links" style="align-self:stretch;gap:6px" id="lk"><a>🌐 Website</a><a>📍 Directions</a><a>▶️ YouTube</a><a>🎟️ Loyalty card</a><a>📅 Book a table</a><a>🎡 Spin &amp; win</a><a>💭 Tell the owner</a></div></div></div>
+    <div class="scr" data-s="change"><div class="sb"><span>10:24</span><span>100%</span></div>
+      <div class="body" style="align-items:center;text-align:center;justify-content:center;gap:12px"><svg viewBox="-6 -6 252 93.5" style="width:74px;color:#1c1b19"><use href="#inf"/></svg>
+      <div class="dr" style="font-family:var(--sans);text-align:left;width:100%"><span id="ol">Card opens: old menu (Diwali)</span><br><b id="nl" style="color:#1e8e3e;opacity:0;transition:.4s">Card opens: new menu (Winter) ✓</b></div>
+      <span class="tiny">We change the link. The card stays.</span></div></div>
+  </div></div><div class="glare"></div></div></div>
 </div>
 
 <main class="panels">
   <section class="panel" data-step id="intro" data-pos="left" data-label="Intro">
     <p class="eyebrow">Infinity Smart Card <span class="dot"></span> Amritsar</p>
     <h1>One card. <em>Up to three jobs.</em></h1>
-    <p class="sub">Front: one tap and one QR. Back: one more QR. Customers tap or scan, and your review page, Instagram, menu or payment opens. No app.</p>
+    <p class="sub">Front: tap + QR. Back: one more QR. A customer taps or scans and your review page, Instagram, menu or payment opens. No app.</p>
     <div class="cta"><a class="pill" href="#contact">Get my card</a><a class="ghost" href="stand.html">See the A4 stand →</a></div>
   </section>
-  <section class="panel" data-step id="tap" data-pos="right" data-label="Tap">
-    <p class="eyebrow">1 · Tap</p>
-    <h1>Hold the phone near. <em>It opens.</em></h1>
-    <p class="sub">A tiny chip inside the card. Works on iPhone XR and newer and on most Android phones, with no app.</p>
+  <section class="panel" data-step id="tap" data-pos="right" data-label="How it works">
+    <p class="eyebrow">How it works</p>
+    <h1>Phone near the card. <em>Page opens.</em></h1>
+    <p class="sub">A chip inside the card does it. iPhone XR and newer and most Android phones. Phones without NFC scan the QR instead.</p>
   </section>
   <section class="panel" data-step id="review" data-pos="left" data-label="Google review">
-    <p class="eyebrow">Feature <span class="dot"></span> Google review</p>
-    <h1>More 5★ reviews, <em>without asking twice.</em></h1>
-    <p class="sub">The card opens your Google review box straight away. Happy customers post in ten seconds, and your shop climbs in Google search.</p>
+    <p class="eyebrow">Tap 1 <span class="dot"></span> Google review</p>
+    <h1>Tap, rate, post. <em>A new 5★ review.</em></h1>
+    <p class="sub">The Google review box opens straight away. No searching for your shop. More reviews push you up on Google.</p>
   </section>
   <section class="panel" data-step id="ig" data-pos="right" data-label="Instagram">
-    <p class="eyebrow">Feature <span class="dot"></span> Instagram</p>
-    <h1>Followers <em>in one tap.</em></h1>
-    <p class="sub">Your profile opens inside the Instagram app, ready to follow. Works for YouTube and Facebook too.</p>
+    <p class="eyebrow">Tap 2 <span class="dot"></span> Instagram</p>
+    <h1>Tap, follow. <em>They see your next offer.</em></h1>
+    <p class="sub">Your profile opens in the Instagram app. One tap on Follow, and your next post and offer appear in their feed.</p>
   </section>
-  <section class="panel" data-step id="menu" data-pos="left" data-label="Menu & order">
-    <p class="eyebrow">Feature <span class="dot"></span> Digital menu + live order</p>
-    <h1>Menu on the phone, <em>order to the kitchen.</em></h1>
-    <p class="sub">Photos and prices on every phone. Customers order from the table and the order lands on the kitchen screen. Change prices anytime.</p>
+  <section class="panel" data-step id="menu" data-pos="top" data-label="Menu & order">
+    <p class="eyebrow">Tap 3 <span class="dot"></span> Menu + live order</p>
+    <h1 style="font-size:clamp(28px,3.4vw,52px)">Order on the phone. <em>It shows in the kitchen.</em></h1>
   </section>
-  <section class="panel" data-step id="wa" data-pos="right" data-label="WhatsApp">
-    <p class="eyebrow">Feature <span class="dot"></span> WhatsApp</p>
-    <h1>A chat with you, <em>message ready.</em></h1>
-    <p class="sub">Bookings, bulk orders, questions. The customer's message is already typed; they only press send.</p>
+  <section class="panel" data-step id="wa" data-pos="left" data-label="WhatsApp">
+    <p class="eyebrow">Tap 4 <span class="dot"></span> WhatsApp</p>
+    <h1>Tap, chat. <em>Message already typed.</em></h1>
+    <p class="sub">Bookings, bulk orders, questions. The chat with you opens with the message ready; they only press send.</p>
   </section>
-  <section class="panel" data-step id="pay" data-pos="left" data-label="UPI">
-    <p class="eyebrow">Feature <span class="dot"></span> UPI payment</p>
-    <h1>Pay you <em>in your name.</em></h1>
-    <p class="sub">GPay, PhonePe, Paytm or any UPI app opens with your business name filled in.</p>
+  <section class="panel" data-step id="pay" data-pos="right" data-label="UPI">
+    <p class="eyebrow">Tap 5 <span class="dot"></span> UPI payment</p>
+    <h1>Tap, pay. <em>Your name filled in.</em></h1>
+    <p class="sub">GPay, PhonePe, Paytm or any UPI app opens to pay your business. No wrong number, no typing.</p>
   </section>
-  <section class="panel" data-step id="wifi" data-pos="right" data-label="Wi-Fi">
-    <p class="eyebrow">Feature <span class="dot"></span> Wi-Fi</p>
-    <h1>Wi-Fi <em>without the password.</em></h1>
-    <p class="sub">Scan and the phone offers to join your network. Your staff stop spelling the password all day.</p>
+  <section class="panel" data-step id="wifi" data-pos="left" data-label="Wi-Fi">
+    <p class="eyebrow">Tap 6 <span class="dot"></span> Wi-Fi</p>
+    <h1>Tap, connected. <em>No password.</em></h1>
+    <p class="sub">The phone offers to join your Wi-Fi. Staff stop spelling the password all day.</p>
   </section>
-  <section class="panel" data-step id="vcard" data-pos="left" data-label="Visiting card">
-    <p class="eyebrow">Feature <span class="dot"></span> Digital visiting card</p>
-    <h1>Your number, <em>saved in one tap.</em></h1>
-    <p class="sub">Call, WhatsApp, email, location and website on one card that goes straight into the client's contacts.</p>
+  <section class="panel" data-step id="vcard" data-pos="right" data-label="Visiting card">
+    <p class="eyebrow">Tap 7 <span class="dot"></span> Digital visiting card</p>
+    <h1>Tap, saved. <em>Your number in their phone.</em></h1>
+    <p class="sub">Call, WhatsApp, email, location, website and payment, saved to the client's contacts in one tap.</p>
   </section>
-  <section class="panel" data-step id="more" data-pos="right" data-label="And more">
-    <p class="eyebrow">And more</p>
-    <h1>Anything <em>with a link.</em></h1>
-    <p class="sub">Pick any three for one card, or put all of them on one all-in-one page.</p>
-    <div class="chips"><span>Website</span><span>Directions</span><span>YouTube</span><span>Facebook</span><span>Loyalty card</span><span>Table booking</span><span>Spin &amp; win</span><span>Feedback to owner</span><span>Catalogue / PDF</span><span>Hotel room service</span></div>
+  <section class="panel" data-step id="more" data-pos="left" data-label="Everything else">
+    <p class="eyebrow">Tap 8 <span class="dot"></span> Everything else</p>
+    <h1>Any link <em>you want.</em></h1>
+    <p class="sub">Pick any three for one card, or open one all-in-one page with all of them.</p>
+    <div class="chips"><span>Website</span><span>Directions</span><span>YouTube</span><span>Facebook</span><span>Loyalty card</span><span>Table booking</span><span>Appointment</span><span>Spin &amp; win</span><span>Tell the owner</span><span>Catalogue / PDF</span><span>Zomato / Swiggy</span><span>Hotel room service</span></div>
   </section>
-  <section class="panel" data-step id="three" data-pos="left" data-label="Three jobs">
-    <p class="eyebrow">How the card is laid out</p>
+  <section class="panel" data-step id="layout" data-pos="left" data-label="The card">
+    <p class="eyebrow">The final card</p>
     <h1>Tap + QR in front. <em>QR at the back.</em></h1>
-    <p class="sub"><b>1</b> Tap: for example your Google review. <b>2</b> Front QR: the same or a second link, for phones without NFC. <b>3</b> Back QR: a third link, like UPI payment.</p>
-    <div class="chips"><span>Restaurant: menu · menu · review</span><span>Shop: review · Instagram · pay</span><span>Owner: visiting card · WhatsApp</span></div>
+    <p class="sub"><b>1</b> Tap chip, for example Google review. <b>2</b> Front QR: the same link, for phones without NFC, or a second link. <b>3</b> Back QR: a third link, like UPI payment.</p>
   </section>
   <section class="panel" data-step id="change" data-pos="right" data-label="Change anytime">
     <p class="eyebrow">After you buy</p>
     <h1>Change the link. <em>Keep the card.</em></h1>
-    <p class="sub">New menu, new offer, new Instagram? We change where the card points. Your card, your design and your logo stay the same.</p>
+    <p class="sub">New menu, new offer, new Instagram? We change where the card points. Your card and design stay the same.</p>
   </section>
 </main>
 
 <script>
-window.PAGE={
-  key:"card", service:"the Infinity Smart Card",
-  moreEyebrow:"Also from Infinity", contactTitle:"Get cards <em>for your business.</em>",
-  scene:[
-    {front:{x:-.22,y:.02,s:1.02,rx:28,ry:-14,rz:-10},back:{x:-.12,y:.3,s:.72,rx:30,ry:-10,rz:8,o:.95},phone:{x:.25,y:-.02,s:.86,rz:5}},
-    {front:{x:-.06,y:.2,s:1.05,rx:52,rz:-14},phone:{x:.02,y:-.12,s:.8,rx:24,rz:-10},back:{x:-.4,y:.38,s:.5,o:0}},
-    {phone:{x:-.2,y:0,s:1.05},front:{x:-.42,y:.34,s:.5,rx:30,rz:-10}},
-    {phone:{x:.2,y:0,s:1.05},front:{x:.42,y:.34,s:.5,rx:30,rz:10}},
-    {phone:{x:-.2,y:0,s:1.05},front:{x:-.42,y:.34,s:.5,rx:30,rz:-10}},
-    {phone:{x:.2,y:0,s:1.05},front:{x:.42,y:.34,s:.5,rx:30,rz:10}},
-    {phone:{x:-.2,y:0,s:1.05},back:{x:-.42,y:.34,s:.5,rx:30,rz:-10}},
-    {phone:{x:.2,y:0,s:1.05},front:{x:.42,y:.34,s:.5,rx:30,rz:10}},
-    {phone:{x:-.2,y:0,s:1.05},front:{x:-.42,y:.34,s:.5,rx:30,rz:-10}},
-    {phone:{x:.2,y:0,s:1.05},front:{x:.42,y:.34,s:.5,rx:30,rz:10}},
-    {front:{x:-.18,y:-.16,s:1.02,rx:10,ry:18},back:{x:.2,y:.2,s:1.02,rx:10,ry:-18}},
-    {front:{x:-.24,y:.06,s:.9,rx:30,rz:-8},phone:{x:.2,y:0,s:.95,rz:4}},
-    {front:{x:-.2,y:.1,s:.8,rx:30,rz:-10},back:{x:-.1,y:.34,s:.55,rx:30,rz:8},phone:{x:.24,y:0,s:.72,rz:4}},
-    {front:{x:-.2,y:.1,s:.8,rx:30,rz:-10},phone:{x:.24,y:0,s:.72,rz:4}}
-  ],
-  sceneM:[
-    {front:{x:-.06,y:.18,s:.62,rx:28,rz:-10},back:{x:.06,y:.36,s:.48,rx:30,rz:8},phone:{x:.28,y:.08,s:.5,rz:5,o:0}},
-    {front:{x:0,y:.3,s:.72,rx:52,rz:-14},phone:{x:0,y:.08,s:.56,rx:24,rz:-10}},
-    {phone:{x:0,y:.2,s:.66}},{phone:{x:0,y:.2,s:.66}},{phone:{x:0,y:.2,s:.66}},{phone:{x:0,y:.2,s:.66}},
-    {phone:{x:0,y:.2,s:.66}},{phone:{x:0,y:.2,s:.66}},{phone:{x:0,y:.2,s:.66}},{phone:{x:0,y:.2,s:.66}},
-    {front:{x:0,y:.12,s:.66,rx:10},back:{x:0,y:.36,s:.66,rx:10}},
-    {front:{x:0,y:.36,s:.58,rx:30,rz:-8},phone:{x:0,y:.14,s:.5}}
-  ],
-  tick:function(s){
-    var D=document,t=s.t,i=s.i,u=s.u,map=["lock","lock","review","ig","menu","wa","pay","wifi","contact","links","links","paused"];
-    var scr=map[Math.min(i,map.length-1)]; if(i===1&&t>1.45)scr="review"; s.show(D.getElementById("ps"),scr);
-    D.getElementById("bn").classList.toggle("on",t>1.2&&t<1.5);
-    D.querySelector("[data-o=front]").classList.toggle("pulse",t>.95&&t<1.5);
-    var f=D.querySelector("[data-o=front]"),b=D.querySelector("[data-o=back]");
-    f.classList.toggle("h1",i===10&&u<.5);f.classList.toggle("h2",i===10&&u>=.35);b.classList.toggle("h3",i===10&&u>=.6);
-    var st=D.querySelectorAll("#stars svg"),k=i===2?Math.min(5,Math.floor(u*9)):(i>2?5:0);[].forEach.call(st,function(e,j){e.style.opacity=j<k?1:.25;});
-    var p=D.getElementById("post");p.textContent=i===2&&u>.7?"Posted ✓":"Post";
-    var fl=i===3&&u>.55;D.getElementById("fb").textContent=fl?"Following":"Follow";D.getElementById("fb").classList.toggle("done",fl);D.getElementById("fc").textContent=fl?"2,149":"2,148";
-    D.getElementById("cart").classList.toggle("on",i===4&&u>.3);D.getElementById("kit").classList.toggle("on",i===4&&u>.65);
-    D.getElementById("m1").classList.toggle("on",i===5&&u>.2);D.getElementById("m2").classList.toggle("on",i===5&&u>.6);
-    var pd=i===6&&u>.6;D.getElementById("pok").style.display=pd?"grid":"none";D.getElementById("pb").style.display=pd?"none":"block";
-    var wd=i===7&&u>.55;D.getElementById("wok").style.display=wd?"grid":"none";D.getElementById("wj").style.display=wd?"none":"block";
-    D.getElementById("sv").textContent=i===8&&u>.6?"Saved to contacts ✓":"Save contact";
-    var links=D.querySelectorAll("#lk a"),hot=i===9?Math.floor(u*7):-1;[].forEach.call(links,function(a,j){a.style.background=j===hot?"#1c1b19":"#fff";a.style.color=j===hot?"#fff":"#111";});
-  }
-};
+(function(){
+  var L={phone:{x:.1,y:.02,s:1.3},front:{x:-.33,y:.3,s:.58,rx:42,rz:-12}}, R={phone:{x:-.1,y:.02,s:1.3},front:{x:.33,y:.3,s:.58,rx:42,rz:12}};
+  var Lm={phone:{x:.12,y:0,s:1.05},front:{x:-.3,y:.34,s:.42,rx:42,rz:-12}}, Rm={phone:{x:-.12,y:0,s:1.05},front:{x:.3,y:.34,s:.42,rx:42,rz:12}};
+  var payL={phone:{x:-.1,y:.02,s:1.3},back:{x:.33,y:.3,s:.58,rx:42,rz:12}}, payM={phone:{x:-.12,y:0,s:1.05},back:{x:.3,y:.34,s:.42,rx:42,rz:12}};
+  window.PAGE={
+    key:"card", service:"the Infinity Smart Card", stepVh:190, ease:.06, snap:true,
+    moreEyebrow:"Also from Infinity", contactTitle:"Get cards <em>for your business.</em>",
+    scene:[
+      {front:{x:-.16,y:-.16,s:1.05,rx:20,ry:-16,rz:-6},back:{x:.02,y:.24,s:.95,rx:22,ry:-10,rz:6},phone:{x:.36,y:.02,s:1.1,rz:5}},
+      R, L, R,
+      {phone:{x:-.16,y:.02,s:1.6},front:{x:-.36,y:.32,s:.5,rx:42,rz:-12},kds:{x:.2,y:0,s:1.25,ry:-12}},
+      L, payL, L, R, L,
+      {front:{x:0,y:-.24,s:1.12,rx:8,ry:-8},back:{x:0,y:.26,s:1.12,rx:8,ry:-8}},
+      R,
+      {front:{x:-.2,y:.1,s:.8,rx:30,rz:-10},back:{x:-.1,y:.34,s:.55,rx:30,rz:8},phone:{x:.24,y:0,s:.8,rz:4}},
+      {front:{x:-.2,y:.1,s:.7,rx:30,rz:-10},phone:{x:.24,y:0,s:.72,rz:4}}
+    ],
+    sceneM:[
+      {front:{x:-.08,y:.06,s:.62,rx:20,rz:-6},back:{x:.06,y:.34,s:.55,rx:22,rz:6}},
+      Rm, Lm, Rm,
+      {phone:{x:-.24,y:.04,s:.85},front:{x:-.38,y:.38,s:.3,rx:42,rz:-12},kds:{x:.26,y:-.06,s:.42}},
+      Lm, payM, Lm, Rm, Lm,
+      {front:{x:0,y:-.2,s:.7,rx:8},back:{x:0,y:.26,s:.7,rx:8}},
+      Rm
+    ],
+    tick:(function(){
+      var D=document, cur=-1, t0=0, $=function(id){return D.getElementById(id);};
+      var SCR={1:"links",2:"review",3:"ig",4:"menu",5:"wa",6:"pay",7:"wifi",8:"contact",9:"links",11:"change"};
+      var CARD={6:"back"}; // which card the phone taps
+      var REV="Great food and quick service. Will come again!", WAT="Hi! Is a table for 4 free at 8 pm?";
+      function on(id,v){var e=$(id);if(e)e.classList.toggle("on",!!v);}
+      return function(s){
+        var i=s.i,u=s.u,now=performance.now();
+        if(i!==cur){cur=i;t0=now;}
+        var el=(now-t0)/1000, tapStep=SCR[i]&&i!==11, f=el-2.1;
+        // tap gesture: phone dips onto the card and comes back
+        var ph=$("ph"), dir=[0,1,-1,1,-1,-1,1,-1,1,-1][i]||1;
+        var pull=0; if(tapStep){pull=el<.5?0:el<1.1?s.smooth((el-.5)/.6):el<1.6?1:el<2.2?1-s.smooth((el-1.6)/.6):0;}
+        ph.style.transform=pull?"translate("+(dir*70*pull).toFixed(1)+"px,"+(110*pull).toFixed(1)+"px) rotate("+(dir*14*pull).toFixed(2)+"deg) scale("+(1-.06*pull).toFixed(3)+")":"";
+        var cardName=CARD[i]||"front"; D.querySelector("[data-o=front]").classList.toggle("pulse",tapStep&&cardName==="front"&&el>.9&&el<2);
+        D.querySelector("[data-o=back]").classList.toggle("pulse",tapStep&&cardName==="back"&&el>.9&&el<2);
+        on("bn",tapStep&&el>1&&el<2.1);
+        var scr=tapStep?(el<1.9?"lock":SCR[i]):(SCR[i]||"lock");
+        if(i===4&&f>4.2)scr="status";
+        s.show($("ps"),scr);
+        // 2 review
+        var k=i===2?Math.max(0,Math.min(5,Math.floor((f+.2)/.28))):0;[].forEach.call(D.querySelectorAll("#stars svg"),function(e,j){e.style.opacity=j<k?1:.22;});
+        $("rtx").textContent=i===2&&f>1.6?REV.slice(0,Math.floor((f-1.6)*26)):"";
+        $("post").textContent=i===2&&f>4?"Posted on Google ✓":"Post";
+        // 3 instagram
+        var fl=i===3&&f>1.2;$("fb").textContent=fl?"Following ✓":"Follow";$("fb").classList.toggle("done",fl);$("fc").textContent=fl?"2,149":"2,148";
+        on("feed",i===3&&f>2.2);$("igg").style.display=i===3&&f>2.2?"none":"grid";
+        // 4 menu + kitchen
+        var a1=i===4&&f>.8,a2=i===4&&f>1.8;$("a1").textContent=a1?"1":"ADD";$("a1").classList.toggle("on",a1);$("a2").textContent=a2?"1":"ADD";$("a2").classList.toggle("on",a2);
+        $("cn").textContent=(a1+a2)+" item"+(a1+a2===1?"":"s");on("cart",i===4&&f>.8);
+        $("cart").style.transform=i===4&&f>3.3&&f<3.9?"scale(.95)":"";
+        on("k1",i===4&&f>4.4&&f<6.4);on("k2",i===4&&f>=6.4&&f<8.6);on("k3",i===4&&f>=8.6);on("bell",i===4&&((f>4.4&&f<5.6)||(f>8.6&&f<9.8)));
+        on("s1",i===4&&f>4.6);on("s2",i===4&&f>6.6);on("s3",i===4&&f>8.8);
+        // 5 whatsapp
+        var wl=i===5?Math.max(0,Math.floor((f-.3)*22)):0;$("wtx").textContent=i===5&&f<2.4?WAT.slice(0,wl):"";
+        on("m1",i===5&&f>2.4);on("m2",i===5&&f>3.6);
+        // 6 pay
+        var pd=i===6&&f>1.8;$("pok").style.display=pd?"grid":"none";$("pb").style.display=pd?"none":"block";$("pb").style.transform=i===6&&f>1.2&&f<1.8?"scale(.95)":"";
+        // 7 wifi
+        var wd=i===7&&f>1.6;$("wok").style.display=wd?"grid":"none";$("wj").style.display=wd?"none":"block";
+        // 8 contact
+        $("sv").textContent=i===8&&f>1.6?"Saved to contacts ✓":"Save contact";
+        // 9 links
+        var links=D.querySelectorAll("#lk a"),hot=i===9&&f>.4?Math.floor((f-.4)/.7)%links.length:(i===1&&el>2.4?Math.floor((el-2.4)/.6)%links.length:-1);
+        [].forEach.call(links,function(a,j){a.style.background=j===hot?"#1c1b19":"#fff";a.style.color=j===hot?"#fff":"#111";});
+        // 10 layout
+        var fr=D.querySelector("[data-o=front]"),bk=D.querySelector("[data-o=back]");
+        fr.classList.toggle("h1",i===10&&el>.6);fr.classList.toggle("h2",i===10&&el>2);bk.classList.toggle("h3",i===10&&el>3.4);
+        // 11 change
+        $("nl").style.opacity=i===11&&el>1.6?1:0;$("ol").style.textDecoration=i===11&&el>1.6?"line-through":"none";
+      };
+    })()
+  };
+})();
 </script>
 <script src="assets/engine.js"></script>
 </body>

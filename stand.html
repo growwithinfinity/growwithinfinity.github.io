@@ -114,15 +114,15 @@
 
 <script>
 window.PAGE={
-  key:"stand", service:"the Infinity A4 stand",
+  key:"stand", service:"the Infinity A4 stand", stepVh:190, ease:.06, snap:true,
   moreEyebrow:"Also from Infinity", contactTitle:"Get a stand <em>for your counter.</em>",
   scene:[
     {stand:{x:-.18,y:.02,s:1.05,ry:18,rx:4},phone:{x:.24,y:.02,s:.82,rz:5}},
-    {stand:{x:-.22,y:.02,s:1.12,ry:14},phone:{x:.14,y:.04,s:.85,rz:3}},
-    {stand:{x:.22,y:.02,s:1.12,ry:-14},phone:{x:-.14,y:.04,s:.85,rz:-3}},
-    {stand:{x:-.22,y:.02,s:1.12,ry:14},phone:{x:.14,y:.04,s:.85,rz:3}},
-    {stand:{x:.22,y:.02,s:1.12,ry:-14},phone:{x:-.14,y:.04,s:.85,rz:-3}},
-    {stand:{x:-.2,y:.02,s:1.05,ry:10},phone:{x:-.08,y:.1,s:.78,rx:20,rz:-12}},
+    {stand:{x:-.24,y:.02,s:1.02,ry:14},phone:{x:.2,y:.02,s:1.25,rz:3}},
+    {stand:{x:.24,y:.02,s:1.02,ry:-14},phone:{x:-.2,y:.02,s:1.25,rz:-3}},
+    {stand:{x:-.24,y:.02,s:1.02,ry:14},phone:{x:.2,y:.02,s:1.25,rz:3}},
+    {stand:{x:.24,y:.02,s:1.02,ry:-14},phone:{x:-.2,y:.02,s:1.25,rz:-3}},
+    {stand:{x:-.22,y:.02,s:1,ry:10},phone:{x:.18,y:.02,s:1.2,rz:-6}},
     {stand:{x:.2,y:.04,s:1.02,ry:-26,rx:6}},
     {stand:{x:-.16,y:.02,s:1.1,ry:32}},
     {photo:{x:.2,y:.02,s:1.15,ry:-10},stand:{x:-.42,y:.3,s:.5,ry:20,o:.9}},
@@ -141,19 +141,22 @@ window.PAGE={
     {photo:{x:0,y:.26,s:.78}},
     {stand:{x:-.1,y:.3,s:.55,ry:16},phone:{x:.24,y:.3,s:.4,rz:4}}
   ],
-  tick:function(s){
-    var D=document,t=s.t,i=s.i,u=s.u,map=["lock","review","ig","menu","pay","links","links","links","links"];
-    var scr=map[Math.min(i,map.length-1)]; if(i===5&&u<.35)scr="lock"; s.show(D.getElementById("ps"),scr);
-    for(var k=1;k<=4;k++)D.getElementById("t"+k).classList.toggle("hot",i===k);
-    var st=D.querySelector("[data-o=stand]"); st.classList.toggle("pulse",i===5&&u<.5);
-    D.getElementById("bn").classList.toggle("on",i===5&&u>.15&&u<.4);
-    var sv=D.querySelectorAll("#stars svg"),n=i===1?Math.min(5,Math.floor(u*9)):(i>1?5:0);[].forEach.call(sv,function(e,j){e.style.opacity=j<n?1:.25;});
-    D.getElementById("post").textContent=i===1&&u>.7?"Posted ✓":"Post";
-    var fl=i===2&&u>.55;D.getElementById("fb").textContent=fl?"Following":"Follow";D.getElementById("fb").classList.toggle("done",fl);D.getElementById("fc").textContent=fl?"5,021":"5,020";
-    D.getElementById("cart").classList.toggle("on",i===3&&u>.3);D.getElementById("kit").classList.toggle("on",i===3&&u>.65);
-    var pd=i===4&&u>.6;D.getElementById("pok").style.display=pd?"grid":"none";D.getElementById("pb").style.display=pd?"none":"block";
-    var links=D.querySelectorAll("#lk a"),hot=i===5&&u>.4?Math.floor((u-.4)*11):-1;[].forEach.call(links,function(a,j){a.style.background=j===hot?"#0e1a22":"#fff";a.style.color=j===hot?"#fff":"#111";});
-  }
+  tick:(function(){
+    var D=document,cur=-1,t0=0,$=function(id){return D.getElementById(id);};
+    return function(s){
+    var i=s.i,now=performance.now(); if(i!==cur){cur=i;t0=now;} var f=(now-t0)/1000;
+    var map=["lock","review","ig","menu","pay","links","links","links","links"];
+    var scr=map[Math.min(i,map.length-1)]; if(i>=1&&i<=4&&f<1)scr="lock"; if(i===5&&f<1.6)scr="lock"; s.show($("ps"),scr);
+    for(var k=1;k<=4;k++)$("t"+k).classList.toggle("hot",i===k);
+    D.querySelector("[data-o=stand]").classList.toggle("pulse",i===5&&f>.4&&f<1.8);
+    $("bn").classList.toggle("on",(i>=1&&i<=4&&f>.3&&f<1.1)||(i===5&&f>.8&&f<1.7));
+    var g=f-1.2, sv=D.querySelectorAll("#stars svg"),n=i===1?Math.max(0,Math.min(5,Math.floor(g/.28))):0;[].forEach.call(sv,function(e,j){e.style.opacity=j<n?1:.25;});
+    $("post").textContent=i===1&&g>2.2?"Posted on Google ✓":"Post";
+    var fl=i===2&&g>1.2;$("fb").textContent=fl?"Following ✓":"Follow";$("fb").classList.toggle("done",fl);$("fc").textContent=fl?"5,021":"5,020";
+    $("cart").classList.toggle("on",i===3&&g>1);$("kit").classList.toggle("on",i===3&&g>2.4);
+    var pd=i===4&&g>1.6;$("pok").style.display=pd?"grid":"none";$("pb").style.display=pd?"none":"block";
+    var links=D.querySelectorAll("#lk a"),hot=i===5&&f>2?Math.floor((f-2)/.7)%links.length:-1;[].forEach.call(links,function(a,j){a.style.background=j===hot?"#0e1a22":"#fff";a.style.color=j===hot?"#fff":"#111";});
+  };})()
 };
 </script>
 <script src="assets/engine.js"></script>
