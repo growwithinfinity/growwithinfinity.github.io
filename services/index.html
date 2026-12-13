@@ -28,12 +28,13 @@ h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)
 .svc{display:grid;gap:10px}
 .s{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;opacity:0;transform:translateY(12px);animation:in .5s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(var(--i)*.04s)}
 @keyframes in{to{opacity:1;transform:none}}
-.s>button{width:100%;display:grid;grid-template-columns:46px 1fr 22px;gap:12px;align-items:center;text-align:left;padding:14px}
-.n{width:46px;height:46px;border-radius:14px;background:var(--ink);color:var(--acc2);display:grid;place-items:center;font-weight:800;font-size:16px}
+.s>button{width:100%;display:grid;grid-template-columns:34px 42px 1fr 22px;gap:12px;align-items:center;text-align:left;padding:14px}
+.n{font-weight:800;font-size:15px;color:var(--mut);text-align:center}
+.lg{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.15),inset 0 0 0 1px rgba(0,0,0,.06);overflow:hidden}.lg svg{width:24px;height:24px}
 .s b{display:block;font-size:16px;line-height:1.25}.s small{color:var(--mut);font-size:13px}
 .chev{transition:transform .25s;color:var(--mut)}
 .s.on .chev{transform:rotate(180deg)}
-.body{display:none;padding:0 14px 14px 72px;font-size:14px}
+.body{display:none;padding:0 14px 14px 100px;font-size:14px}
 .s.on .body{display:block;animation:in .3s forwards}
 .body ul{padding-left:18px;margin:2px 0 8px}.body li{margin:3px 0}
 .who{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.who span{font-size:12px;background:#f3ecdf;border-radius:99px;padding:4px 10px}
@@ -76,7 +77,9 @@ h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)
  <div class="where"><span>🏋️ Gym</span><span>🍽️ Restaurant</span><span>☕ Café</span><span>🏨 Hotel</span><span>💇 Salon & spa</span><span>🩺 Clinic & dentist</span><span>🏥 Hospital</span><span>💍 Jewellery</span><span>👗 Clothing showroom</span><span>🍬 Sweet shop & bakery</span><span>🎓 School & coaching</span><span>🏠 Real estate</span><span>🚗 Car showroom & service</span><span>⛽ Petrol pump</span><span>🎉 Banquet & wedding</span><span>🧘 Yoga & dance studio</span><span>🛍️ Retail shop</span><span>🏛️ Museum & tourism</span><span>🏢 Office reception</span><span>🚕 Taxi & auto</span></div>
  <div class="cta">Apne business ke liye demo chahiye?<b>98158 03736</b><a href="https://wa.me/919815803736?text=Hi%20Infinity%2C%20I%20want%20a%20demo.">WhatsApp karo</a></div>
 </main>
+<script src="../demo/logos.js"></script>
 <script>
+const LG=["google","instagram","order","wifi","upi","book","stamp","game","feedback","hotel","card","star","link","software","web","whatsapp"];
 const S=[
  ["⭐","One-tap Google review","Customer tap kare, review page khule","Google pe zyada 5★ reviews, dukaan search mein upar.",["Card, stand ya sticker pe","Review page seedha khulta hai, dhoondhna nahi padta","Naaraz customer owner ko privately bata sakta hai"],["Har dukaan"],[["Demo","../demo/rhinos/#review"]]],
  ["📸","One-tap Instagram","Ek tap mein follow","Followers badhao bina poochhe.",["Ek ya kai pages ek saath","Instagram app mein seedha profile khulti hai"],["Café","Salon","Showroom","Gym"],[["Demo","../demo/grain/#insta"]]],
@@ -95,7 +98,7 @@ const S=[
  ["🌐","Website","Phone pe sundar, Google pe dikhe","Business ka online ghar.",["Animation, apne rang aur photos","WhatsApp, call, location button"],["Har business"],[["Asli example","../rhino/"]]],
  ["💬","WhatsApp auto reply","Message aaye, turant jawab","Raat ko bhi customer ko jawab milta hai.",["Timings, catalogue, location apne aap","Leads Google Sheet mein save"],["Har business"],[["Dekho","../automation.html"]]]
 ];
-document.getElementById("svc").innerHTML=S.map((s,i)=>`<div class="s" style="--i:${i}"><button><span class="n">${String(i+1).padStart(2,"0")}</span><span><b>${s[0]} ${s[1]}</b><small>${s[2]}</small></span><span class="chev">⌄</span></button>
+document.getElementById("svc").innerHTML=S.map((s,i)=>`<div class="s" style="--i:${i}"><button><span class="n">${String(i+1).padStart(2,"0")}</span>${LOGO(LG[i])}<span><b>${s[1]}</b><small>${s[2]}</small></span><span class="chev">⌄</span></button>
  <div class="body"><p><b style="font-size:14px;display:inline">${s[3]}</b></p><ul>${s[4].map(x=>`<li>${x}</li>`).join("")}</ul><div class="who">${s[5].map(x=>`<span>${x}</span>`).join("")}</div>
  <div class="acts">${s[6].map((a,k)=>`<a class="btn${k?" alt":""}" href="${a[1]}">▶ ${a[0]}</a>`).join("")}</div></div></div>`).join("");
 document.getElementById("svc").addEventListener("click",e=>{const b=e.target.closest(".s>button");if(!b)return;const s=b.parentNode,on=s.classList.contains("on");document.querySelectorAll(".s.on").forEach(x=>x.classList.remove("on"));if(!on){s.classList.add("on");setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"nearest"}),60);}});

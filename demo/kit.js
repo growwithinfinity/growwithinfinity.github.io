@@ -15,6 +15,7 @@
     game: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18"/>',
     stamp: '<rect x="3.5" y="6" width="17" height="12" rx="2"/><circle cx="8" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/>',
     feedback: '<path d="M4 5h16v11H9l-5 4z"/>',
+    whatsapp: '<path d="M4 5h16v11H9l-5 4z"/>',
     call: '<path d="M6.5 3.5l3 .5 1.2 4-2 1.5a12 12 0 006 6l1.5-2 4 1.2.5 3a2 2 0 01-2 2A17 17 0 014.5 5.5a2 2 0 012-2z"/>',
     map: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     room: '<path d="M3 20V8l9-4 9 4v12"/><path d="M9 20v-6h6v6"/>',
@@ -45,7 +46,7 @@
   ${D.offer ? `<div class="offer"><span>${esc(D.offer.tag || "Today")}</span><b>${esc(D.offer.text)}</b></div>` : ""}
   <main><ul class="svc">${D.services.map((s, i) => `<li style="--i:${i}"><button class="row${s.hl ? " hl" : ""}" data-s="${i}">
       <span class="num">${String(i + 1).padStart(2, "0")}</span>
-      <span class="t"><b>${esc(s.title)}</b><i class="bar"></i><span class="h">${ico(s.icon || s.k)}${esc(s.line || "")}</span>${s.small ? `<small>${esc(s.small)}</small>` : ""}</span>
+      ${window.LOGO_FOR ? LOGO_FOR(s) : ""}<span class="t"><b>${esc(s.title)}</b><i class="bar"></i><span class="h">${ico(s.icon || s.k)}${esc(s.line || "")}</span>${s.small ? `<small>${esc(s.small)}</small>` : ""}</span>
       <span class="go">${esc(s.go || "Open")}</span></button></li>`).join("")}</ul></main>
   <footer><span>Tap powered by <a href="../../services/">Infinity Technologies</a> · 98158 03736</span></footer>
   <div class="sh" id="sh"><div class="pane" id="pane"></div></div><div class="toast" id="toast"></div>`;
@@ -74,7 +75,7 @@
     },
     insta(s) {
       const acc = s.accounts || [{ handle: s.handle, name: D.name, url: s.url }];
-      open("Follow us", `<div class="ig">${acc.map((a, i) => `<div class="igr"><div class="igav">${esc((a.name || "").slice(0, 1))}</div><div><b>${esc(a.name)}</b><small>${esc(a.handle)}</small></div><button class="btn sm" data-u="${esc(a.url || "")}">Follow</button></div>`).join("")}</div>`, p => {
+      open("Follow us", `<div class="ig">${acc.map((a, i) => `<div class="igr">${window.LOGO ? LOGO("instagram") : `<div class="igav">${esc((a.name || "").slice(0, 1))}</div>`}<div><b>${esc(a.name)}</b><small>${esc(a.handle)}</small></div><button class="btn sm" data-u="${esc(a.url || "")}">Follow</button></div>`).join("")}</div>`, p => {
         p.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { if (b.dataset.u) { location.href = b.dataset.u; } else { b.textContent = "Following ✓"; b.classList.add("alt"); toast("Demo: Instagram app opens and follows"); } }); });
     },
     wifi(s) {
@@ -148,6 +149,7 @@
           p.querySelector("#br").textContent = `Your BMI is ${b.toFixed(1)} · ${t}. Ask a trainer for a free plan.`; }; });
     },
     link(s) { if (s.url) location.href = s.url; else toast("Demo: " + (s.demo || "opens")); },
+    whatsapp(s) { toast("Demo: WhatsApp opens a chat with " + D.name + (s.msg ? " · message typed: \u201c" + s.msg + "\u201d" : "")); },
     call(s) { toast("Demo: the phone dials " + (s.who || D.name)); },
     map(s) { toast("Demo: Google Maps opens the route to " + (s.place || D.name)); }
   };

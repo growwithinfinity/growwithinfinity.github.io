@@ -30,13 +30,14 @@ window.DEMO={id:"svaasa",concept:true,name:"Ranjit's Svaasa",eyebrow:"Heritage h
  services:[
   {k:"menu",title:"In-room dining",line:`Delivered to room ${room}`,go:"Order",hl:1,table:"room "+room,send:"Send to kitchen",readyText:"On the way to room "+room},
   {k:"requests",icon:"clean",title:"Housekeeping",line:"Towels, water, cleaning",go:"Ask",lead:`Reception gets it with your room number (${room}).`,items:["🧺 Extra towels","🧹 Clean my room","💧 Drinking water","🧴 Toiletries","🛏️ Extra pillow","👔 Iron & board"],done:"Housekeeping is on the way ✓"},
+  {k:"whatsapp",title:"Chat on WhatsApp",line:"Message reception anytime",go:"Chat",msg:"Hi, this is room "+room+". Can I get..."},
   {k:"wifi",title:"Wi-Fi",line:"Scan to connect",go:"Join",ssid:"Svaasa_Guest",pass:"demo-wifi-123"},
-  {k:"book",icon:"book",title:"Spa & wellness",line:"Ayurvedic treatments",go:"Book",lead:"The spa confirms your slot.",fields:[{l:"Treatment",o:["Abhyanga massage (60 min)","Shirodhara (45 min)","Foot reflexology (30 min)","Couple's massage (60 min)"]},{l:"Time",t:"time",v:"17:00"}],btn:"Book treatment",done:"The spa will confirm your slot ✓"},
-  {k:"book",icon:"book",title:"Morning yoga",line:"In the courtyard",go:"Join",lead:"A short guided session before breakfast.",fields:[{l:"Day",o:["Tomorrow","Day after"]},{l:"Guests",o:["1","2","3","4"]}],btn:"Reserve my mat",done:"See you at 7 AM in the courtyard ✓"},
-  {k:"book",icon:"cab",title:"Book a cab",line:"Airport, station, Wagah",go:"Book",lead:"Reception arranges a trusted driver.",fields:[{l:"Where to?",p:"Golden Temple, airport…"},{l:"When",t:"time",v:"10:00"}],btn:"Request cab",done:"Reception will confirm your cab ✓"},
-  {k:"list",icon:"map",title:"Explore Amritsar",line:"Golden Temple & more",go:"See",lead:"Ask reception and we'll book the cab.",items:[["🛕","Golden Temple (Harmandir Sahib)","Open all day and night · langar for everyone"],["🌳","Jallianwala Bagh","Next to the Golden Temple"],["🏛️","Partition Museum","Town Hall"],["🇮🇳","Attari–Wagah Border ceremony","Every evening · leave early"]],btn:"Plan my day with reception",done:"Reception will call your room ✓"},
-  {k:"book",icon:"book",title:"Wake-up call",line:"Reception calls your room",go:"Set",fields:[{l:"Time",t:"time",v:"07:00"}],btn:"Set wake-up call",done:"Wake-up call set ✓"},
-  {k:"book",icon:"room",title:"Late checkout",line:"Ask for more time",go:"Ask",fields:[{l:"Leave by",o:["1 pm","2 pm","3 pm","Evening"]}],btn:"Send request",done:"Reception will confirm ✓"},
+  {k:"book",icon:"book",logo:"spa",title:"Spa & wellness",line:"Ayurvedic treatments",go:"Book",lead:"The spa confirms your slot.",fields:[{l:"Treatment",o:["Abhyanga massage (60 min)","Shirodhara (45 min)","Foot reflexology (30 min)","Couple's massage (60 min)"]},{l:"Time",t:"time",v:"17:00"}],btn:"Book treatment",done:"The spa will confirm your slot ✓"},
+  {k:"book",icon:"book",logo:"yoga",title:"Morning yoga",line:"In the courtyard",go:"Join",lead:"A short guided session before breakfast.",fields:[{l:"Day",o:["Tomorrow","Day after"]},{l:"Guests",o:["1","2","3","4"]}],btn:"Reserve my mat",done:"See you at 7 AM in the courtyard ✓"},
+  {k:"book",icon:"cab",logo:"cab",title:"Book a cab",line:"Airport, station, Wagah",go:"Book",lead:"Reception arranges a trusted driver.",fields:[{l:"Where to?",p:"Golden Temple, airport…"},{l:"When",t:"time",v:"10:00"}],btn:"Request cab",done:"Reception will confirm your cab ✓"},
+  {k:"list",icon:"map",logo:"maps",title:"Explore Amritsar",line:"Golden Temple & more",go:"See",lead:"Ask reception and we'll book the cab.",items:[["🛕","Golden Temple (Harmandir Sahib)","Open all day and night · langar for everyone"],["🌳","Jallianwala Bagh","Next to the Golden Temple"],["🏛️","Partition Museum","Town Hall"],["🇮🇳","Attari–Wagah Border ceremony","Every evening · leave early"]],btn:"Plan my day with reception",done:"Reception will call your room ✓"},
+  {k:"book",icon:"book",logo:"clock",title:"Wake-up call",line:"Reception calls your room",go:"Set",fields:[{l:"Time",t:"time",v:"07:00"}],btn:"Set wake-up call",done:"Wake-up call set ✓"},
+  {k:"book",icon:"room",logo:"room",title:"Late checkout",line:"Ask for more time",go:"Ask",fields:[{l:"Leave by",o:["1 pm","2 pm","3 pm","Evening"]}],btn:"Send request",done:"Reception will confirm ✓"},
   {k:"review",title:"Rate your stay",line:"Before you leave",go:"Rate",ask:"How was your stay with us?"},
   {k:"feedback",title:"Tell the manager",line:"Anything not right?",go:"Write"},
   {k:"call",title:"Call reception",line:"24 hours",go:"Call",who:"reception"}],
@@ -46,5 +47,5 @@ window.DEMO={id:"svaasa",concept:true,name:"Ranjit's Svaasa",eyebrow:"Heritage h
   {cat:"Drinks",items:[{n:"Masala chai",p:120,v:1,e:"☕"},{n:"Sweet lassi",d:"In a tall glass",p:180,v:1,img:"../../rhino/img/shakes.jpg"},{n:"Fresh lime soda",p:150,v:1,e:"🍋"}]}]
 };
 </script>
-<script src="../qrcode.js"></script><script src="../kit.js"></script>
+<script src="../qrcode.js"></script><script src="../logos.js"></script><script src="../kit.js"></script>
 </body></html>
