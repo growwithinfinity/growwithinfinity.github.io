@@ -164,3 +164,7 @@
 .gcard.h1 .tapz{background:#1c1b19;color:#F3EBD6}.gcard.h1 .tapz svg{color:#E6C377}
 .gcard.h2 .bigqr,.gcard.h3 .bigqr{box-shadow:0 0 0 3px #1c1b19,0 0 26px rgba(201,152,46,.45)}
 .gcard .ripples i{border-color:#C9982E}
+
+/* v4: no white sheen on the cards (looked like haze) */
+.gcard::after,.scard::after{display:none!important}
+.a4::after{background:none!important}
