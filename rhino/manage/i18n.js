@@ -30,7 +30,7 @@ const T = {
   "Fixed ✓": ["Theek ho gaya ✓", "ਠੀਕ ਹੋ ਗਿਆ ✓", "Theek ho gaya ✓"], "Working on it": ["Kaam chal raha", "ਕੰਮ ਚੱਲ ਰਿਹਾ", "Kamm chal reha"], "Reply": ["Jawab do", "ਜਵਾਬ ਦਿਓ", "Jawab deo"],
   "❄️ Freeze membership": ["❄️ Membership freeze karo", "❄️ ਮੈਂਬਰਸ਼ਿਪ ਫ੍ਰੀਜ਼ ਕਰੋ", "❄️ Membership freeze karo"], "End freeze now": ["Freeze abhi khatam karo", "ਫ੍ਰੀਜ਼ ਹੁਣੇ ਖਤਮ ਕਰੋ", "Freeze hune khatam karo"],
   "❄️ Frozen": ["❄️ Freeze wale", "❄️ ਫ੍ਰੀਜ਼", "❄️ Freeze wale"], "+ Link family member": ["+ Parivaar jodo", "+ ਪਰਿਵਾਰ ਜੋੜੋ", "+ Parivaar jodo"],
-  "↔ Transfer membership": ["↔ Membership transfer karo", "↔ ਮੈਂਬਰਸ਼ਿਪ ਟ੍ਰਾਂਸਫਰ ਕਰੋ", "↔ Membership transfer karo"], "+ Family plan": ["+ Family plan", "+ ਫੈਮਿਲੀ ਪਲਾਨ", "+ Family plan"],
+  "↔ Transfer membership": ["↔ Membership transfer karo", "↔ ਮੈਂਬਰਸ਼ਿਪ ਟ੍ਰਾਂਸਫਰ ਕਰੋ", "↔ Membership transfer karo"],
   "Status · renewal date": ["Status · renewal date", "ਸਟੇਟਸ · ਰੀਨਿਊ ਤਾਰੀਖ", "Status · renewal date"]
 };
 const IDX = { hi: 0, pa: 1, pe: 2 };

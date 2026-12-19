@@ -18,8 +18,7 @@ window.makeDemo = function(){
     { id: "P6", name: "Half-yearly", months: 6, price: 7500, pt: false },
     { id: "P12", name: "Yearly", months: 12, price: 13000, pt: false },
     { id: "PT", name: "Personal training (1 month)", months: 1, price: 5000, pt: true, sessions: 26 },
-    { id: "PT3", name: "PT 3+1 months", months: 4, price: 25000, pt: true, sessions: 52 },
-    { id: "PF2", name: "Family plan (2 people, 3 months)", months: 3, price: 7000, pt: false, family: 2 }
+    { id: "PT3", name: "PT 3+1 months", months: 4, price: 25000, pt: true, sessions: 52 }
   ];
   const staff = [
     { id: "s1", name: "Rohit Sharma", role: "Manager", phone: "9000000101", salary: 25000, payDay: 1, joined: iso(addM(today, -20)), active: true, ptShare: 0, dob: "1991-" + iso(addD(today, 3)).slice(5) },
