@@ -27,7 +27,11 @@ const T = {
   "Who collected": ["Kisne paise liye", "ਕਿਸਨੇ ਪੈਸੇ ਲਏ", "Kisne paise laye"], "Salary schedule": ["Tankhah kab deni", "ਤਨਖਾਹ ਕਦੋਂ ਦੇਣੀ", "Tankhah kado deni"],
   "Renewals in 7 days": ["7 din mein renewal", "7 ਦਿਨਾਂ ਵਿੱਚ ਰੀਨਿਊ", "7 dinan vich renew"], "Fees overdue": ["Fees baaki", "ਫੀਸ ਬਾਕੀ", "Fees baaki"], "Salary due next": ["Agli tankhah", "ਅਗਲੀ ਤਨਖਾਹ", "Agli tankhah"],
   "Profit this month so far": ["Is mahine ab tak munafa", "ਇਸ ਮਹੀਨੇ ਹੁਣ ਤੱਕ ਮੁਨਾਫ਼ਾ", "Is mahine hun tak munafa"], "Add request": ["Request likho", "ਬੇਨਤੀ ਲਿਖੋ", "Request likho"],
-  "Fixed ✓": ["Theek ho gaya ✓", "ਠੀਕ ਹੋ ਗਿਆ ✓", "Theek ho gaya ✓"], "Working on it": ["Kaam chal raha", "ਕੰਮ ਚੱਲ ਰਿਹਾ", "Kamm chal reha"], "Reply": ["Jawab do", "ਜਵਾਬ ਦਿਓ", "Jawab deo"]
+  "Fixed ✓": ["Theek ho gaya ✓", "ਠੀਕ ਹੋ ਗਿਆ ✓", "Theek ho gaya ✓"], "Working on it": ["Kaam chal raha", "ਕੰਮ ਚੱਲ ਰਿਹਾ", "Kamm chal reha"], "Reply": ["Jawab do", "ਜਵਾਬ ਦਿਓ", "Jawab deo"],
+  "❄️ Freeze membership": ["❄️ Membership freeze karo", "❄️ ਮੈਂਬਰਸ਼ਿਪ ਫ੍ਰੀਜ਼ ਕਰੋ", "❄️ Membership freeze karo"], "End freeze now": ["Freeze abhi khatam karo", "ਫ੍ਰੀਜ਼ ਹੁਣੇ ਖਤਮ ਕਰੋ", "Freeze hune khatam karo"],
+  "❄️ Frozen": ["❄️ Freeze wale", "❄️ ਫ੍ਰੀਜ਼", "❄️ Freeze wale"], "+ Link family member": ["+ Parivaar jodo", "+ ਪਰਿਵਾਰ ਜੋੜੋ", "+ Parivaar jodo"],
+  "↔ Transfer membership": ["↔ Membership transfer karo", "↔ ਮੈਂਬਰਸ਼ਿਪ ਟ੍ਰਾਂਸਫਰ ਕਰੋ", "↔ Membership transfer karo"], "+ Family plan": ["+ Family plan", "+ ਫੈਮਿਲੀ ਪਲਾਨ", "+ Family plan"],
+  "Status · renewal date": ["Status · renewal date", "ਸਟੇਟਸ · ਰੀਨਿਊ ਤਾਰੀਖ", "Status · renewal date"]
 };
 const IDX = { hi: 0, pa: 1, pe: 2 };
 function walk(root, li){ const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;

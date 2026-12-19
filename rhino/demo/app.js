@@ -127,7 +127,9 @@ let IX = null, IXV = -1, IXS = null;
 function ix(){ if (IX && IXV === DV && IXS === S) return IX;
   const mem = new Map(), pl = new Map(), st = new Map(), byMem = new Map(), paid = new Map(), lastV = new Map(), lv = [];
   S.members.forEach(m => mem.set(m.id, m)); S.plans.forEach(p => pl.set(p.id, p)); S.staff.forEach(x => st.set(x.id, x));
-  S.payments.forEach(p => { let a = byMem.get(p.memberId); if (!a) byMem.set(p.memberId, a = []); a.push(p); if (!p.void) { lv.push(p); paid.set(p.memberId, (paid.get(p.memberId) || 0) + (+p.amount || 0)); } });
+  S.payments.forEach(p => { let a = byMem.get(p.memberId); if (!a) byMem.set(p.memberId, a = []); a.push(p);
+    (p.family || []).forEach(fid => { if (fid === p.memberId) return; let b = byMem.get(fid); if (!b) byMem.set(fid, b = []); b.push(p); });   // family plan: one receipt covers everyone on it
+    if (!p.void) { lv.push(p); paid.set(p.memberId, (paid.get(p.memberId) || 0) + (+p.amount || 0)); } });
   S.visits.forEach(v => { const c = lastV.get(v.memberId); if (!c || v.date > c) lastV.set(v.memberId, v.date); });
   IX = { mem, pl, st, byMem, paid, lastV, live: lv, memo: {} }; IXV = DV; IXS = S; return IX; }
 const memo = (k, fn) => { const m = ix().memo; return k in m ? m[k] : (m[k] = fn()); };
@@ -140,16 +142,28 @@ const planTo = (from, p) => p.days ? addD(from, p.days - 1) : addD(addM(from, p.
 const activePlans = () => S.plans.filter(p => p.active !== false).sort((a, b) => (!!a.pt - !!b.pt) || (!!a.upgrade - !!b.upgrade) || ((a.order || 999) - (b.order || 999)));
 /* plan extras: gifts (shaker, bag, café credit), freeze days, comeback deposit, upgrade */
 const benefitPlan = pay => plan(pay && pay.upgradeTo ? pay.upgradeTo : pay && pay.planId);
-const planLines = p => [...(p.gifts || []), ...(p.freeze ? [`${p.freeze} days freeze`] : []), ...(p.extras || []), ...(p.deposit ? [`₹${p.deposit.toLocaleString("en-IN")} back after ${p.target || 70} days of regular attendance`] : [])];
+/* freeze: days allowed per plan (owner sets them in Settings; empty = gym rule 1 week / 15 days / 1 month), freezes live on the member record */
+const freezeDays = p => !p || p.pt ? 0 : p.freeze != null && p.freeze !== "" ? Math.max(0, +p.freeze || 0) : p.days ? 0 : p.months >= 12 ? 30 : p.months >= 6 ? 15 : p.months >= 3 ? 7 : 0;
+const fzEnd = f => iso(addD(D(f.from), f.days - 1));
+const fzNow = m => (m.freezes || []).find(f => f.days > 0 && f.from <= TODAY && fzEnd(f) >= TODAY) || null;
+const fzNext = m => (m.freezes || []).find(f => f.days > 0 && f.from > TODAY) || null;
+const fzUsed = (m, p) => p ? sum((m.freezes || []).filter(f => f.pay === p.id), f => f.days || 0) : 0;
+/* renewal date: the day the next fee starts (day after the last valid day). Old-software members use their last old period. */
+const endOf = m => m.end || (m.periods || []).reduce((a, r) => r && r[1] && r[1] > a ? r[1] : a, "");
+const renewOn = m => { const e = endOf(m); return e ? iso(addD(D(e), 1)) : ""; };
+const famOf = m => m.fam ? S.members.filter(x => x.fam === m.fam && x.id !== m.id) : [];
+const RELS = ["Father", "Mother", "Husband", "Wife", "Son", "Daughter", "Brother", "Sister", "Other blood relative"];
+const planLines = p => [...(p.family > 1 ? [`For ${p.family} family members`] : []), ...(p.gifts || []), ...(freezeDays(p) ? [`${freezeDays(p)} days freeze`] : []), ...(p.extras || []), ...(p.deposit ? [`₹${p.deposit.toLocaleString("en-IN")} back after ${p.target || 70} days of regular attendance`] : [])];
 const curPay = m => { const ps = (ix().byMem.get(m.id) || []).filter(p => !p.void && !p.kind && !plan(p.planId).pt && p.to).sort((a, b) => b.to.localeCompare(a.to)); return ps.find(p => p.from <= TODAY && p.to >= TODAY) || ps[0] || null; };
 const visitDays = (m, a, b) => new Set(S.visits.filter(v => v.memberId === m.id && v.kind !== "pt" && v.date >= a && v.date <= b).map(v => v.date)).size;
 function comebackDue(){ return S.members.map(m => { const p = curPay(m), bp = benefitPlan(p); if (!p || !bp.deposit || (m.refunds || {})[p.id]) return null; const n = visitDays(m, p.from, p.to); return n >= (bp.target || 70) ? { m, p, bp, n } : null; }).filter(Boolean); }
 const statusOf = m => { const c = ix().stat || (ix().stat = new Map()); let r = c.get(m); if (!r) { r = status0(m); c.set(m, r); } return r; };
-const status0 = m => { if (!m.end) return { k: "none", t: "No plan", c: "" };
-  const left = daysBetween(TODAY, m.end);
-  if (left < 0) return { k: "expired", t: `Expired ${fmtS(m.end)}`, c: "bad", left };
+const status0 = m => { const end = endOf(m); if (!end) return { k: "none", t: "No plan", c: "" };
+  const left = daysBetween(TODAY, end), fz = left >= 0 && fzNow(m);
+  if (fz) return { k: "active", frozen: fz, t: `❄️ Frozen till ${fmtS(fzEnd(fz))}`, c: "frz", left };
+  if (left < 0) return { k: "expired", t: `Expired ${fmtS(end)}`, c: "bad", left };
   if (left <= 7) return { k: "expiring", t: left === 0 ? "Ends today" : `${left} day${left > 1 ? "s" : ""} left`, c: "warn", left };
-  return { k: "active", t: `Till ${fmtS(m.end)}`, c: "ok", left }; };
+  return { k: "active", t: `Till ${fmtS(end)}`, c: "ok", left }; };
 const sum = (a, f) => a.reduce((t, x) => t + (f ? f(x) : x), 0);
 const inRange = (d, a, b) => d >= a && d <= b;
 function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2600); }
@@ -170,7 +184,7 @@ function anniversaries(within){ const out = [], t = today();
   return out.sort((a, b) => a.n - b.n); }
 function notComing(){ return memo("gone", notComing0); }
 function notComing0(){ const cut = iso(addD(today(), -7));
-  return S.members.filter(m => ["active", "expiring"].includes(statusOf(m).k)).map(m => ({ m, last: lastVisit(m.id) || m.start })).filter(x => x.last && x.last < cut).sort((a, b) => a.last.localeCompare(b.last)); }
+  return S.members.filter(m => ["active", "expiring"].includes(statusOf(m).k) && !statusOf(m).frozen).map(m => ({ m, last: lastVisit(m.id) || m.start })).filter(x => x.last && x.last < cut).sort((a, b) => a.last.localeCompare(b.last)); }
 
 /* ---------- alerts: what the owner should look at ---------- */
 function alerts(){ return memo("alerts", alerts0); }
@@ -181,7 +195,7 @@ function alerts0(){
   S.closings.filter(c => c.diff && c.date >= since).forEach(c => out.push({ lvl: c.diff < 0 ? "bad" : "warn", t: `Cash ${c.diff < 0 ? "short" : "extra"} ${inr(Math.abs(c.diff))} on ${fmtS(c.date)}`, s: `Should be ${inr(c.expected)}, counted ${inr(c.counted)} by ${staffName(c.by)}${c.note ? ". “" + c.note + "”" : ""}`, d: c.date }));
   for (let i = 1; i <= 10; i++) { const d = iso(addD(today(), -i)); const cashIn = sum(S.payments.filter(p => p.date === d && p.mode === "Cash" && !p.void), p => p.amount);
     if (cashIn && !S.closings.some(c => c.date === d) && d >= (S.settings.liveSince || "")) out.push({ lvl: "warn", t: `Cash not closed on ${fmtS(d)}`, s: `${inr(cashIn)} cash came in, nobody counted it at day end`, d }); }
-  const bad = {}; S.visits.filter(v => v.date >= since).forEach(v => { const m = member(v.memberId); const paid = (ix().byMem.get(m.id) || []).some(p => !p.void && !plan(p.planId).pt && p.planId !== "PT" && inRange(v.date, p.from, p.to)) || (m.periods || []).some(x => inRange(v.date, x[0], x[1]));
+  const bad = {}; S.visits.filter(v => v.date >= since).forEach(v => { const m = member(v.memberId); const paid = (ix().byMem.get(m.id) || []).some(p => !p.void && !plan(p.planId).pt && p.planId !== "PT" && inRange(v.date, p.from, p.to)) || (m.periods || []).some(x => inRange(v.date, x[0], x[1])) || (m.cover || []).some(x => inRange(v.date, x[0], x[1]));
     if (!paid) (bad[m.id] = bad[m.id] || []).push(v); });
   Object.entries(bad).forEach(([id, vs]) => { const m = member(id); vs.sort((a, b) => b.date.localeCompare(a.date)); const by = [...new Set(vs.map(v => staffName(v.by)))].join(", ");
     out.push({ lvl: "bad", t: `${m.name} trained ${vs.length} time${vs.length > 1 ? "s" : ""} without a paid membership`, s: `Last on ${fmtS(vs[0].date)}, checked in by ${by}. No paid plan covers ${vs.length > 1 ? "these days" : "this day"}. Fee may have been taken and not entered`, d: vs[0].date }); });
@@ -398,17 +412,17 @@ function salaryDue(){ const out = [];
 let mFilter = "all", mQ = "", mLimit = 60;
 function members(){
   const M = $("main");
-  const counts = { all: S.members.length }; S.members.forEach(m => { const k = statusOf(m).k; counts[k] = (counts[k] || 0) + 1; });
+  const counts = { all: S.members.length }; S.members.forEach(m => { const s = statusOf(m); counts[s.k] = (counts[s.k] || 0) + 1; if (s.frozen) counts.frozen = (counts.frozen || 0) + 1; });
   M.innerHTML = top("Members", `${counts.all} members · ${(counts.active || 0) + (counts.expiring || 0)} active`, `<button class="btn ghost" id="qrAll">🪪 Print QR cards</button><button class="btn acc" id="addM">${ic("plus")}New member</button>`) +
     `<div class="bar"><label class="search">${ic("search")}<input id="mq" placeholder="Search name, phone or ID" value="${esc(mQ)}"></label>
-    <div class="chips" id="mf">${[["all", "All"], ["active", "Active"], ["expiring", "Expiring"], ["expired", "Expired"]].map(([k, t]) => `<button data-f="${k}" class="${mFilter === k ? "on" : ""}">${t} ${counts[k] || 0}</button>`).join("")}</div></div>
+    <div class="chips" id="mf">${[["all", "All"], ["active", "Active"], ["expiring", "Expiring"], ["expired", "Expired"], ["frozen", "❄️ Frozen"]].map(([k, t]) => `<button data-f="${k}" class="${mFilter === k ? "on" : ""}">${t} ${counts[k] || 0}</button>`).join("")}</div></div>
     <div class="card" id="mlist"></div>`;
   const RANK = { expiring: 0, active: 1, expired: 2, none: 3 };
-  const draw = () => { const q = mQ.toLowerCase(); const all = S.members.filter(m => (mFilter === "all" || statusOf(m).k === mFilter) && (!q || (m.name + m.phone + m.code).toLowerCase().includes(q)))
+  const draw = () => { const q = mQ.toLowerCase(); const all = S.members.filter(m => (mFilter === "all" || (mFilter === "frozen" ? statusOf(m).frozen : statusOf(m).k === mFilter)) && (!q || (m.name + m.phone + m.code).toLowerCase().includes(q)))
       .sort((a, b) => { const x = statusOf(a), y = statusOf(b); return RANK[x.k] - RANK[y.k] || (x.k === "expired" ? (y.left ?? 0) - (x.left ?? 0) : (x.left ?? 9999) - (y.left ?? 9999)); });
     const list = all.slice(0, mLimit);
-    $("mlist").innerHTML = list.length ? `<div class="tw"><table><thead><tr><th>Member</th><th>Plan</th><th>Valid till</th><th class="r">Paid total</th><th class="hide-m">Phone</th><th>Trainer</th></tr></thead><tbody>${list.map(m => { const s = statusOf(m);
-      return `<tr class="click" data-m="${m.id}"><td><div class="person">${avatar(m.name)}<div><b>${esc(m.name)}</b><span>${esc(m.code)} · since ${fmtS(m.joined)}</span></div></div></td><td>${esc(plan(m.plan).name)}</td><td><span class="tag ${s.c}">${s.t}</span></td><td class="r num">${inr((ix().paid.get(m.id) || 0))}</td><td class="hide-m">${esc(m.phone)}</td><td>${m.trainer ? esc(staffName(m.trainer).split(" ")[0]) : "—"}</td></tr>`; }).join("")}</tbody></table></div>` : '<p class="empty">No members match</p>';
+    $("mlist").innerHTML = list.length ? `<div class="tw"><table><thead><tr><th>Member</th><th>Plan</th><th>Status · renewal date</th><th class="r">Paid total</th><th class="hide-m">Phone</th><th>Trainer</th></tr></thead><tbody>${list.map(m => { const s = statusOf(m);
+      return `<tr class="click" data-m="${m.id}"><td><div class="person">${avatar(m.name)}<div><b>${esc(m.name)}${m.fam ? ' <span title="Family">👨‍👩‍👧</span>' : ""}</b><span>${esc(m.code)} · since ${fmtS(m.joined)}</span></div></div></td><td>${esc(plan(m.plan).name)}</td><td><span class="tag ${s.c}">${s.t}</span>${renewOn(m) ? `<small class="rnw">Renewal ${fmt(renewOn(m))}</small>` : '<small class="rnw">No plan yet</small>'}</td><td class="r num">${inr((ix().paid.get(m.id) || 0))}</td><td class="hide-m">${esc(m.phone)}</td><td>${m.trainer ? esc(staffName(m.trainer).split(" ")[0]) : "—"}</td></tr>`; }).join("")}</tbody></table></div>` : '<p class="empty">No members match</p>';
     if (all.length > list.length) $("mlist").insertAdjacentHTML("beforeend", `<button class="btn ghost more" id="mMore">Show more (${all.length - list.length} left)</button>`);
     bindCommon($("mlist")); if ($("mMore")) $("mMore").onclick = () => { mLimit += 150; draw(); }; };
   $("mq").oninput = e => { mQ = e.target.value; mLimit = 60; clearTimeout(draw.t); draw.t = setTimeout(draw, 120); };
@@ -420,38 +434,111 @@ function sheet(html, mode){ const el = document.createElement("div"); el.classNa
   el.addEventListener("click", e => { if (e.target === el || e.target.closest("[data-x]")) el.remove(); }); return el; }
 function memberSheet(id){
   const m = S.members.find(x => x.id === id); if (!m) return; const s = statusOf(m);
-  const pays = S.payments.filter(p => p.memberId === id).sort((a, b) => b.date.localeCompare(a.date)), vis = S.visits.filter(v => v.memberId === id);
+  const pays = (ix().byMem.get(id) || []).slice().sort((a, b) => b.date.localeCompare(a.date)), vis = S.visits.filter(v => v.memberId === id), rn = renewOn(m), rl = rn ? daysBetween(TODAY, rn) : null;
   const el = sheet(`<h2><span class="person">${avatar(m.name)}<span>${esc(m.name)}<small style="display:block;font-size:12.5px;color:var(--faint);font-weight:500">${esc(m.code)} · ${esc(m.phone)}</small></span></span><button class="x" data-x>✕</button></h2>
-    <div class="status ${s.c || "warn"}"><div><b>${s.k === "expired" ? "Membership expired" : s.k === "none" ? "No membership" : "Membership active"}</b><span>${esc(plan(m.plan).name)} · ${fmt(m.start)} → ${fmt(m.end)}</span></div></div>
-    <div id="mBen">${benefitsCard(m)}</div>
-    <div class="card" style="margin-top:12px"><div class="mrow"><span>Joined</span><b>${fmt(m.joined)}</b></div>${m.dob ? `<div class="mrow"><span>Birthday</span><b>${D(m.dob).toLocaleDateString("en-IN", { day: "numeric", month: "long" })} · age ${ageOf(m.dob)}${nextBday(m.dob) === 0 ? " 🎂 today" : ""}</b></div>` : ""}<div class="mrow"><span>Last visit</span><b>${lastVisit(m.id) ? fmt(lastVisit(m.id)) : "—"}</b></div>${m.goal ? `<div class="mrow"><span>Goal</span><b>${esc(m.goal)}</b></div>` : ""}${m.health ? `<div class="mrow"><span>Health</span><b style="color:var(--bad)">${esc(m.health)}</b></div>` : ""}${m.address ? `<div class="mrow"><span>Address</span><b>${esc(m.address)}</b></div>` : ""}${m.emergency ? `<div class="mrow"><span>Emergency contact</span><b>${esc(m.emergency)}</b></div>` : ""}<div class="mrow"><span>Total paid</span><b class="num">${inr(sum(pays.filter(p => !p.void), p => p.amount))}</b></div>
+    <div class="status ${s.c || "warn"}"><div><b>${s.frozen ? "❄️ Membership frozen" : s.k === "expired" ? "Membership expired" : s.k === "none" ? "No membership" : "Membership active"}</b><span>${esc(plan(m.plan).name)} · ${fmt(m.start)} → ${fmt(endOf(m))}</span><span class="rnwb">${rn ? `Renewal date: <b>${fmt(rn)}</b> · ${rl > 0 ? `in ${rl} day${rl > 1 ? "s" : ""}` : rl === 0 ? "today" : `${-rl} day${rl < -1 ? "s" : ""} ago`}` : "No renewal date yet: collect the first fee"}</span></div></div>
+    <div id="mBen">${benefitsCard(m)}</div><div id="mFz">${freezeCard(m)}</div><div id="mFam">${familyCard(m)}</div>
+    <div class="card" style="margin-top:12px"><div class="mrow"><span>Joined</span><b>${fmt(m.joined)}</b></div>${m.dob ? `<div class="mrow"><span>Birthday</span><b>${D(m.dob).toLocaleDateString("en-IN", { day: "numeric", month: "long" })} · age ${ageOf(m.dob)}${nextBday(m.dob) === 0 ? " 🎂 today" : ""}</b></div>` : ""}<div class="mrow"><span>Last visit</span><b>${lastVisit(m.id) ? fmt(lastVisit(m.id)) : "—"}</b></div>${m.goal ? `<div class="mrow"><span>Goal</span><b>${esc(m.goal)}</b></div>` : ""}${m.health ? `<div class="mrow"><span>Health</span><b style="color:var(--bad)">${esc(m.health)}</b></div>` : ""}${m.address ? `<div class="mrow"><span>Address</span><b>${esc(m.address)}</b></div>` : ""}${m.emergency ? `<div class="mrow"><span>Emergency contact</span><b>${esc(m.emergency)}</b></div>` : ""}<div class="mrow"><span>Total paid</span><b class="num">${inr(sum(pays.filter(p => !p.void && p.memberId === id), p => p.amount))}</b></div>
       <div class="mrow"><span>Visits (last 14 days)</span><b>${vis.filter(v => v.date >= iso(addD(today(), -14))).length}</b></div><div class="mrow"><span>Personal trainer</span><b>${m.trainer ? esc(staffName(m.trainer)) : "—"}</b></div>${m.notes ? `<div class="mrow"><span>Notes</span><b>${esc(m.notes)}</b></div>` : ""}</div>
-    <div class="card" style="margin-top:12px"><h3>Payment history <small>${pays.length} receipts</small></h3>${pays.length ? `<div class="tw"><table><tbody>${pays.map(p => `<tr class="click ${p.void ? "void" : ""}" data-p="${p.id}"><td>${esc(p.no)}<br><span style="font-size:12px;color:var(--faint)">${fmt(p.date)} · ${esc(staffName(p.by))}</span></td><td>${esc(plan(p.planId).name)}<br><span style="font-size:12px;color:var(--faint)">${fmt(p.from)} → ${fmt(p.to)}</span></td><td class="r num keep">${p.void ? '<span class="tag bad">Cancelled</span>' : inr(p.amount)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="empty">No payments yet</p>'}</div>
+    <div class="card" style="margin-top:12px"><h3>Payment history <small>${pays.length} receipts</small></h3>${pays.length ? `<div class="tw"><table><tbody>${pays.map(p => `<tr class="click ${p.void ? "void" : ""}" data-p="${p.id}"><td>${esc(p.no)}<br><span style="font-size:12px;color:var(--faint)">${fmt(p.date)} · ${esc(staffName(p.by))}</span></td><td>${esc(plan(p.planId).name)}<br><span style="font-size:12px;color:var(--faint)">${fmt(p.from)} → ${fmt(p.to)}${p.memberId !== id ? ` · 👨‍👩‍👧 paid by ${esc(member(p.memberId).name)}` : ""}</span></td><td class="r num keep">${p.void ? '<span class="tag bad">Cancelled</span>' : inr(p.amount)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="empty">No payments yet</p>'}</div>
     ${(m.periods || []).length > 1 ? `<div class="card" style="margin-top:12px"><h3>Old memberships <small>from the old software</small></h3>${m.periods.slice().sort((a, b) => String(b[1]).localeCompare(String(a[1]))).map(r => `<div class="mrow"><span>${fmt(r[0])} → ${fmt(r[1])}</span><b>${daysBetween(r[0], r[1]) + 1} days</b></div>`).join("")}</div>` : ""}
     ${vis.length ? `<div class="card" style="margin-top:12px"><h3>Visits <small>${vis.length} in total</small></h3><p style="font-size:13px;color:var(--soft)">First ${fmt(vis.reduce((a, v) => v.date < a ? v.date : a, vis[0].date))} · last ${fmt(lastVisit(m.id))}</p></div>` : ""}
     <div class="foot-acts"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(m.phone, s.k === "expired" ? `Hi ${m.name.split(" ")[0]}, your Rhino's Gym membership ended on ${fmt(m.end)}. Renew today and keep your streak going! 💪` : `Hi ${m.name.split(" ")[0]}, your Rhino's Gym membership is valid till ${fmt(m.end)}. See you at the gym! 💪`)}">${ic("wa")}WhatsApp</a>
       <button class="btn ghost" id="mQR">QR card</button><button class="btn ghost" id="mEdit">Edit</button><button class="btn acc" id="mPay">${s.k === "active" ? "Add payment" : "Renew"}</button></div>`);
   bindCommon(el); $("mPay").onclick = () => { el.remove(); collect(id); }; $("mEdit").onclick = () => { el.remove(); memberForm(id); };
   if ($("mQR")) $("mQR").onclick = () => printCards([m]);
-  bindBenefits(m);
+  bindBenefits(m); bindFreeze(m, el); bindFamily(m, el);
 }
-function benefitsCard(m){ const p = curPay(m); if (!p) return ""; const bp = benefitPlan(p), gifts = bp.gifts || [], G = m.gifts || {}, used = sum((m.freezes || []).filter(f => f.pay === p.id), f => f.days), left = (bp.freeze || 0) - used;
-  if (!gifts.length && !bp.freeze && !bp.deposit && !(bp.extras || []).length) return "";
+function benefitsCard(m){ const p = curPay(m); if (!p) return ""; const bp = benefitPlan(p), gifts = bp.gifts || [], G = m.gifts || {};
+  if (!gifts.length && !bp.deposit && !(bp.extras || []).length) return "";
   const n = bp.deposit ? visitDays(m, p.from, p.to) : 0, tgt = bp.target || 70, refund = (m.refunds || {})[p.id];
   return `<div class="card" style="margin-top:12px"><h3>Plan benefits <small>${esc(bp.name)} · ${esc(p.no)}</small></h3>
     ${gifts.map(g => { const k = p.id + "|" + g, x = G[k]; return `<div class="mrow"><span>🎁 ${esc(g)}</span>${x ? `<b style="color:var(--ok)">✓ Given ${fmtS(x.d)} · ${esc(staffName(x.by).split(" ")[0])}</b>` : `<button class="btn sm ghost" data-gift="${esc(g)}">Mark given</button>`}</div>`; }).join("")}
     ${(bp.extras || []).map(x => `<div class="mrow"><span>✨ ${esc(x)}</span><b>included</b></div>`).join("")}
-    ${bp.freeze ? `<div class="mrow"><span>❄️ Freeze: ${bp.freeze} days · used ${used}${(m.freezes || []).filter(f => f.pay === p.id).map(f => ` (${fmtS(f.from)}, ${f.days}d)`).join("")}</span>${left > 0 && statusOf(m).k !== "expired" ? `<button class="btn sm ghost" id="frz">Freeze</button>` : "<b>—</b>"}</div>` : ""}
     ${bp.deposit ? `<div class="mrow"><span>🏁 Comeback: <b>${n} / ${tgt}</b> days attended</span>${refund ? `<b style="color:var(--ok)">✓ ₹${bp.deposit.toLocaleString("en-IN")} refunded ${fmtS(refund.d)}</b>` : n >= tgt ? `<button class="btn sm ok" id="cbRef">Give ₹${bp.deposit.toLocaleString("en-IN")} back</button>` : p.to < TODAY ? `<b style="color:var(--soft)">Deposit kept</b>` : `<b>${tgt - n} to go</b>`}</div>` : ""}
   </div>`; }
 function bindBenefits(m){ const box = $("mBen"); if (!box) return; const p = curPay(m); if (!p) return; const bp = benefitPlan(p), redraw = () => { box.innerHTML = benefitsCard(m); bindBenefits(m); };
   box.querySelectorAll("[data-gift]").forEach(b => b.onclick = () => { const g = b.dataset.gift; (m.gifts = m.gifts || {})[p.id + "|" + g] = { d: TODAY, by: U.staffId }; log("Benefit given", `${m.name}: ${g} (${p.no})`); save(); redraw(); });
-  if ($("frz")) $("frz").onclick = () => { const used = sum((m.freezes || []).filter(f => f.pay === p.id), f => f.days), left = bp.freeze - used;
-    const d = Math.round(+prompt(`Freeze ${m.name}'s membership for how many days? (up to ${left})`, String(left)) || 0); if (!d) return; if (d < 1 || d > left) return toast("Choose 1 to " + left + " days");
-    (m.freezes = m.freezes || []).push({ pay: p.id, from: TODAY, days: d, by: U.staffId }); const old = m.end; m.end = iso(addD(D(m.end), d)); log("Membership frozen", `${m.name}: ${d} days · end ${fmt(old)} → ${fmt(m.end)}`); save(); toast(`Frozen ${d} days. New end ${fmt(m.end)}`); redraw(); };
   if ($("cbRef")) $("cbRef").onclick = () => { if (!confirm(`Give ₹${bp.deposit} back to ${m.name}? It will be saved as an expense.`)) return;
     (m.refunds = m.refunds || {})[p.id] = { d: TODAY, by: U.staffId }; S.expenses.push({ id: uid("e"), date: TODAY, cat: "Comeback refund", amount: bp.deposit, mode: "Cash", note: `${m.name} · ${p.no} · ${visitDays(m, p.from, p.to)} days attended`, by: U.staffId });
     log("Comeback refund", `${m.name} ₹${bp.deposit} (${p.no})`); save(); toast("Refund saved ✓"); redraw(); }; }
+/* ---------- MEMBERSHIP FREEZE ---------- */
+function freezeCard(m){ const s = statusOf(m), p = curPay(m), allow = freezeDays(benefitPlan(p)), used = fzUsed(m, p), list = (m.freezes || []).map((f, i) => [f, i]).filter(x => x[0].days > 0).sort((a, b) => b[0].from.localeCompare(a[0].from));
+  if ((s.k === "none" || s.k === "expired") && !list.length) return "";
+  const can = s.k !== "expired" && s.k !== "none" && !fzNow(m) && !fzNext(m);
+  return `<div class="card" style="margin-top:12px"><h3>❄️ Membership freeze <small>${p ? `${allow} days allowed on this plan · ${used} used · ${Math.max(0, allow - used)} left` : ""}</small></h3>
+    ${list.map(([f, i]) => { const now = f.from <= TODAY && fzEnd(f) >= TODAY, later = f.from > TODAY;
+      return `<div class="mrow"><span>${now ? "<b>Frozen now:</b> " : later ? "<b>Planned:</b> " : ""}${fmt(f.from)} → ${fmt(fzEnd(f))} · ${f.days} day${f.days > 1 ? "s" : ""}${f.reason ? ` · ${esc(f.reason)}` : ""}<br><small style="color:var(--faint)">by ${esc(staffName(f.by))}${f.cut ? ` · ended early, ${f.cut} day${f.cut > 1 ? "s" : ""} given back` : ""}${f.extra ? ` · ${f.extra} extra day${f.extra > 1 ? "s" : ""} given` : ""}</small></span>${now || later ? `<button class="btn sm ghost" data-unfz="${i}">${now ? "End freeze now" : "Cancel freeze"}</button>` : `<b style="color:var(--soft)">done</b>`}</div>`; }).join("") || '<p class="empty" style="padding:6px 0">No freeze yet</p>'}
+    ${can ? `<div class="acts" style="margin-top:8px"><button class="btn sm acc" id="fzNew">❄️ Freeze membership</button></div>` : ""}</div>`; }
+function bindFreeze(m, el){ const box = $("mFz"); if (!box) return;
+  const redo = () => { el.remove(); memberSheet(m.id); };
+  if ($("fzNew")) $("fzNew").onclick = () => freezeSheet(m, redo);
+  box.querySelectorAll("[data-unfz]").forEach(b => b.onclick = () => { const f = m.freezes[+b.dataset.unfz]; if (!f) return;
+    if (!confirm(f.from > TODAY ? `Cancel the planned freeze for ${m.name}?` : `End ${m.name}'s freeze today? Unused days are taken off the end date.`)) return; endFreeze(m, f); redo(); }); }
+function endFreeze(m, f){ const was = f.days, keep = f.from > TODAY ? 0 : Math.max(0, daysBetween(f.from, TODAY)), back = was - keep, old = m.end;
+  f.cut = (f.cut || 0) + back; f.days = keep; m.end = iso(addD(D(m.end), -back));
+  log(keep ? "Freeze ended early" : "Freeze cancelled", `${m.name}: ${keep} of ${was} days used · end ${fmt(old)} → ${fmt(m.end)}`); save(); toast(`Freeze ended. Valid till ${fmt(m.end)}`); }
+function freezeSheet(m, done){ const p = curPay(m), allow = freezeDays(benefitPlan(p)), used = fzUsed(m, p), left = Math.max(0, allow - used), boss = canPrice();
+  const el = sheet(`<h2>Freeze membership<button class="x" data-x>✕</button></h2>
+    <div class="status frz"><div><b>${esc(m.name)} · ${esc(m.code)}</b><span>${esc(plan(m.plan).name)} · valid till ${fmt(m.end)}</span></div></div>
+    <div class="al ${left ? "ok" : "warn"}" style="margin-top:10px"><i>❄️</i><div><b>${left} freeze day${left === 1 ? "" : "s"} left on this plan</b><span>${allow} allowed · ${used} used.${boss ? " Owner and managers can give extra days (write the reason)." : left ? "" : " For extra days ask the owner or a manager."}</span></div></div>
+    <div class="two"><label class="f">Freeze from<input id="fzF" type="date" value="${TODAY}" min="${TODAY}" max="${esc(m.end)}"></label><label class="f">How many days<input id="fzD" inputmode="numeric" value="${left || (boss ? 7 : 0)}"></label></div>
+    <label class="f">Reason<input id="fzR" placeholder="e.g. out of station, injury, exams, wedding"></label>
+    <div class="sumbox"><div><span>Comes back on</span><b id="fzB"></b></div><div><span>Old end date</span><b>${fmt(m.end)}</b></div><div class="big"><span>New end date</span><b id="fzE"></b></div></div>
+    <p class="hint">The member does not lose any days: the end date (and renewal date) moves ahead by the same number of days.</p>
+    <div class="foot-acts"><button class="btn ghost" data-x>Cancel</button><button class="btn acc" id="fzS">❄️ Freeze</button></div>`);
+  const upd = () => { const d = Math.round(+$("fzD").value || 0), f = $("fzF").value || TODAY; $("fzB").textContent = d > 0 ? fmt(iso(addD(D(f), d))) : "—"; $("fzE").textContent = d > 0 ? fmt(iso(addD(D(m.end), d))) : "—"; };
+  ["fzD", "fzF"].forEach(i => $(i).addEventListener("input", upd)); upd();
+  $("fzS").onclick = () => { const d = Math.round(+$("fzD").value || 0), from = $("fzF").value, why = $("fzR").value.trim();
+    if (!(d >= 1 && d <= 365)) return toast("Write the number of days (1 to 365)");
+    if (!from || from < TODAY) return toast("The freeze can start today or later"); if (from > m.end) return toast("The freeze must start before the membership ends (" + fmt(m.end) + ")");
+    if (d > left && !boss) return toast(left ? `Only ${left} days are left. Ask the owner or a manager for more.` : "No freeze days left. Ask the owner or a manager.");
+    if (d > left && !why) return toast("Write the reason for the extra days");
+    const old = m.end; (m.freezes = m.freezes || []).push({ id: uid("z"), pay: p ? p.id : "", from, days: d, by: U.staffId, reason: why, extra: d > left ? d - left : undefined, ts: Date.now() }); m.end = iso(addD(D(m.end), d));
+    log("Membership frozen", `${m.name}: ${d} days from ${fmt(from)}${d > left ? ` (${d - left} extra)` : ""}${why ? ` · ${why}` : ""} · end ${fmt(old)} → ${fmt(m.end)}`); save(); el.remove(); toast(`Frozen ${d} days. New end ${fmt(m.end)}`); if (done) done(); }; }
+
+/* ---------- FAMILY: link members, family plans, transfer to a family member ---------- */
+function famLink(a, b){ const g = a.fam || b.fam || uid("f"); [a.fam, b.fam].filter(x => x && x !== g).forEach(o => S.members.forEach(x => { if (x.fam === o) x.fam = g; })); a.fam = b.fam = g; }
+function familyCard(m){ const fam = famOf(m), s = statusOf(m), canT = canPrice() && ["active", "expiring"].includes(s.k) && !s.frozen && !fzNext(m) && m.end >= TODAY;
+  return `<div class="card" style="margin-top:12px"><h3>👨‍👩‍👧 Family <small>${fam.length ? fam.length + " linked" : "nobody linked yet"}</small></h3>
+    ${fam.map(x => { const t = statusOf(x); return `<div class="mrow" style="align-items:center"><span class="person click" data-fm="${x.id}" style="cursor:pointer">${avatar(x.name)}<span><b style="color:var(--ink)">${esc(x.name)}</b><span>${esc(x.code)} · ${esc(x.phone)}</span></span></span><span><span class="tag ${t.c}">${t.t}</span>${canPrice() ? ` <button class="btn sm ghost" data-unl="${x.id}" title="Remove from this family">✕</button>` : ""}</span></div>`; }).join("")}
+    ${(m.transfers || []).map(t => `<div class="mrow"><span>↔ ${t.dir === "out" ? `Gave ${t.days} days to` : `Got ${t.days} days from`} <b>${esc(member(t.dir === "out" ? t.to : t.from).name)}</b>${t.rel ? ` (${esc(t.rel)})` : ""}<br><small style="color:var(--faint)">${fmt(t.date)} · by ${esc(staffName(t.by))}</small></span><b>${t.dir === "in" ? `${fmtS(t.start)} → ${fmtS(t.end)}` : ""}</b></div>`).join("")}
+    <div class="acts" style="margin-top:8px"><button class="btn sm ghost" id="famLink">+ Link family member</button>${canT ? `<button class="btn sm acc" id="famTr">↔ Transfer membership</button>` : ""}</div></div>`; }
+function bindFamily(m, el){ const box = $("mFam"); if (!box) return; const redo = () => { el.remove(); memberSheet(m.id); };
+  box.querySelectorAll("[data-fm]").forEach(r => r.onclick = () => { el.remove(); memberSheet(r.dataset.fm); });
+  box.querySelectorAll("[data-unl]").forEach(b => b.onclick = () => { const x = member(b.dataset.unl); if (!confirm(`Remove ${x.name} from ${m.name}'s family?`)) return; x.fam = ""; if (!famOf(m).length) m.fam = ""; log("Family unlinked", `${x.name} from ${m.name}`); save(); redo(); });
+  $("famLink").onclick = () => pickPerson(`Link a family member to ${m.name}`, m, false, (x, rel) => { famLink(m, x); log("Family linked", `${x.name} (${rel || "family"}) ↔ ${m.name}`); save(); toast("Family linked ✓"); redo(); });
+  if ($("famTr")) $("famTr").onclick = () => transferSheet(m, redo); }
+/* choose an existing member or type a new person; calls back with (member, relation) */
+function pickPerson(title, m, allowNew, cb, extra = ""){
+  const fam = famOf(m), others = S.members.filter(x => x.id !== m.id && !fam.includes(x)).sort((a, b) => a.name.localeCompare(b.name));
+  const el = sheet(`<h2>${esc(title)}<button class="x" data-x>✕</button></h2>${extra}
+    <label class="f">Family member<select id="ppM"><option value="">Choose…</option>${allowNew ? '<option value="new">➕ New person (not a member yet)</option>' : ""}${fam.length ? `<optgroup label="Family">${fam.map(x => `<option value="${x.id}">${esc(x.name)} · ${esc(x.code)}</option>`).join("")}</optgroup>` : ""}<optgroup label="All members">${others.map(x => `<option value="${x.id}">${esc(x.name)} · ${esc(x.code)} · ${esc(x.phone)}</option>`).join("")}</optgroup></select></label>
+    <div class="two" id="ppN" hidden><label class="f">Full name<input id="ppNn" autocomplete="off"></label><label class="f">Phone<input id="ppNp" inputmode="tel"></label></div>
+    <label class="f">Relation to ${esc(m.name.split(" ")[0])}<select id="ppR">${RELS.map(r => `<option>${r}</option>`).join("")}</select></label>
+    <div id="ppX"></div>
+    <div class="foot-acts"><button class="btn ghost" data-x>Cancel</button><button class="btn acc" id="ppS">Continue</button></div>`);
+  $("ppM").onchange = () => { $("ppN").hidden = $("ppM").value !== "new"; if (el._chg) el._chg(); };
+  $("ppS").onclick = () => { const v = $("ppM").value; let x = null;
+    if (!v) return toast("Choose the family member");
+    if (v === "new") { const name = $("ppNn").value.trim(), phone = $("ppNp").value.replace(/\D/g, "").slice(-10);
+      if (!name) return toast("Write the name"); if (phone.length !== 10) return toast("Enter a 10-digit phone number"); if (S.members.some(y => y.phone === phone)) return toast("A member with this phone already exists. Choose them from the list.");
+      x = { id: uid("m"), code: newCode(), name, phone, gender: /^(Mother|Wife|Daughter|Sister)$/.test($("ppR").value) ? "F" : "M", joined: TODAY, plan: "", start: "", end: "", trainer: null, notes: `Family of ${m.name}` }; }
+    else x = member(v);
+    if (cb(x, $("ppR").value, v === "new", el) !== false) el.remove(); };
+  return el; }
+function transferSheet(m, done){ const days = daysBetween(TODAY, m.end) + 1;
+  const el = pickPerson(`Transfer ${m.name}'s membership`, m, true, (x, rel, isNew) => {
+    const from = x.end && x.end >= TODAY ? iso(addD(D(x.end), 1)) : TODAY, to = iso(addD(D(from), days - 1));
+    if (!confirm(`Move ${days} days from ${m.name} to ${x.name} (${rel})?\n\n${x.name}: ${fmt(from)} → ${fmt(to)}\n${m.name}: membership ends yesterday (${fmt(iso(addD(today(), -1)))})\n\nThis cannot be undone from the app.`)) return false;
+    if (isNew) { S.members.push(x); log("Member added", `${x.code} ${x.name} (family of ${m.name})`); }
+    const oldEnd = m.end, wasActive = x.end && x.end >= TODAY, t = { id: uid("t"), date: TODAY, days, rel, by: U.staffId, ts: Date.now() };
+    (m.transfers = m.transfers || []).push({ ...t, dir: "out", to: x.id, oldEnd }); m.end = iso(addD(today(), -1));
+    (x.transfers = x.transfers || []).push({ ...t, dir: "in", from: m.id, start: from, end: to });
+    (x.cover = x.cover || []).push([from, to]); if (!wasActive) x.start = from; x.end = to; x.plan = m.plan;
+    famLink(m, x); log("Membership transferred", `${m.name} → ${x.name} (${rel}): ${days} days · ${fmt(from)} → ${fmt(to)} · ${m.name}'s end ${fmt(oldEnd)} → ${fmt(m.end)}`); save();
+    toast(`${days} days moved to ${x.name} ✓${isNew ? ` New member ID ${x.code}: they scan their face at the machine.` : ""}`); if (done) done(); },
+    `<div class="al warn" style="margin-top:6px"><i>↔</i><div><b>${days} day${days > 1 ? "s" : ""} left (${fmt(TODAY)} → ${fmt(m.end)})</b><span>All left-over days go to the family member. ${esc(m.name.split(" ")[0])}'s membership stops. Gym rule: transfer only to a blood relative.</span></div></div>`); }
 function memberForm(id, pre){
   const m = id ? S.members.find(x => x.id === id) : (pre || null);
   const el = sheet(`<h2>${m?.id ? "Edit member" : "New member"}<button class="x" data-x>✕</button></h2>
@@ -480,7 +567,7 @@ function collect(memberId, planId){
     <label class="f">Member<select id="cm"><option value="">Choose a member…</option>${S.members.slice().sort((a, b) => a.name.localeCompare(b.name)).map(m => `<option value="${m.id}" ${m.id === memberId ? "selected" : ""}>${esc(m.name)} · ${esc(m.code)} · ${esc(m.phone)}</option>`).join("")}</select></label>
     <div id="cst"></div>
     <label class="f">Plan<select id="cp">${activePlans().map(p => `<option value="${p.id}">${esc(p.name)} · ${inr(p.price)}</option>`).join("")}</select><small>The price comes from the plan. Only the owner can change plan prices.</small></label>
-    <div id="cinc"></div>
+    <div id="cinc"></div><div id="cfam" hidden></div>
     <label class="f" id="ctrw" hidden>Personal trainer<select id="ctr">${S.staff.filter(x => x.role === "Trainer" && x.active !== false).map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select></label>
     <div class="two"><label class="f">From<input id="cf" type="date"></label><label class="f">Till<input id="ct" type="date" readonly></label></div>
     <div class="two"><label class="f">Discount (₹)<input id="cd" inputmode="numeric" value="0"><small>${canPrice() ? "Or type the final price on the right" : `Above ${inr(lim)} needs the owner's PIN`}</small></label><label class="f">Final price after discount (₹)<input id="cfin" inputmode="numeric"><small>e.g. plan ₹17,000 → type 15000</small></label></div>
@@ -500,6 +587,10 @@ function collect(memberId, planId){
     $("ct").value = iso(planTo(D($("cf").value), p));
     const pl = planLines(p.upgrade ? plan(p.upgrade.to) : p); $("cinc").innerHTML = pl.length ? `<div class="al ok" style="margin-top:6px"><i>🎁</i><div><b>Includes</b><span>${pl.map(esc).join(" · ")}</span></div></div>` : "";
     el._up = null; $("csave").disabled = false;
+    const fb = $("cfam"); if (p.family > 1 && !p.pt) { const key = p.id + "|" + (m ? m.id : ""); if (el._fk !== key) { el._fk = key; const fam = m ? famOf(m) : [], others = S.members.filter(x => (!m || x.id !== m.id) && !fam.includes(x)).sort((a, b) => a.name.localeCompare(b.name));
+        const opts = i => `<option value="">Choose…</option><option value="new">➕ New person (not a member yet)</option>${fam.length ? `<optgroup label="Family">${fam.map((x, j) => `<option value="${x.id}" ${j === i ? "selected" : ""}>${esc(x.name)} · ${esc(x.code)}</option>`).join("")}</optgroup>` : ""}<optgroup label="All members">${others.map(x => `<option value="${x.id}">${esc(x.name)} · ${esc(x.code)} · ${esc(x.phone)}</option>`).join("")}</optgroup>`;
+        fb.innerHTML = `<div class="al ok" style="margin-top:6px;display:block"><b>👨‍👩‍👧 Family members on this plan</b><span style="display:block;margin-bottom:6px">${p.family} people in total: the member above + up to ${p.family - 1} more. Everyone gets the same dates and scans their own face at the machine.</span>${Array.from({ length: p.family - 1 }, (_, i) => `<label class="f">Family member ${i + 2}<select data-fs="${i}">${opts(i)}</select></label><div class="two" data-fn="${i}" hidden><label class="f">Full name<input data-fnn="${i}" autocomplete="off"></label><label class="f">Phone<input data-fnp="${i}" inputmode="tel"></label></div>`).join("")}</div>`;
+        fb.querySelectorAll("[data-fs]").forEach(x => x.onchange = () => { fb.querySelector(`[data-fn="${x.dataset.fs}"]`).hidden = x.value !== "new"; }); } fb.hidden = false; } else { fb.hidden = true; fb.innerHTML = ""; el._fk = null; }
     if (p.upgrade) { const prev = m && (ix().byMem.get(m.id) || []).filter(x => !x.void && x.planId === p.upgrade.from).sort((a, b) => b.date.localeCompare(a.date))[0];
       const ok = prev && prev.date >= iso(addD(today(), -(p.upgrade.within || 15)));
       if (ok) { el._up = prev; $("cf").value = prev.from; $("ct").value = iso(planTo(D(prev.from), plan(p.upgrade.to))); $("cinc").innerHTML += `<div class="al ok"><i>⬆</i><div><b>Upgrade: ${esc(plan(prev.planId).name)} → ${esc(plan(p.upgrade.to).name)}</b><span>Bought on ${fmt(prev.date)} (${esc(prev.no)}). New end date ${fmt($("ct").value)}.</span></div></div>`; }
@@ -521,6 +612,13 @@ function collect(memberId, planId){
   upd();
   $("csave").onclick = async () => { const m = S.members.find(x => x.id === $("cm").value), p = plan($("cp").value), d = Math.max(0, Math.min(p.price, +$("cd").value || 0));
     if (!m) return toast("Choose a member");
+    const famIn = [], famNew = []; if (p.family > 1 && !p.pt) { for (const x of $("cfam").querySelectorAll("[data-fs]")) { const i = x.dataset.fs, v = x.value; if (!v) continue;
+        if (v === "new") { const name = $("cfam").querySelector(`[data-fnn="${i}"]`).value.trim(), phone = $("cfam").querySelector(`[data-fnp="${i}"]`).value.replace(/\D/g, "").slice(-10);
+          if (!name) return toast("Write the name of family member " + (+i + 2)); if (phone.length !== 10) return toast("Enter a 10-digit phone for family member " + (+i + 2));
+          if (S.members.some(y => y.phone === phone) || famNew.some(y => y.phone === phone)) return toast(`Phone ${phone} is already a member. Choose them from the list.`);
+          famNew.push({ id: uid("m"), code: "", name, phone, gender: "M", joined: TODAY, plan: "", start: "", end: "", trainer: null, notes: `Family plan with ${m.name}` }); }
+        else { if (v === m.id || famIn.includes(v)) return toast("The same person is chosen twice"); famIn.push(v); } }
+      if (!famIn.length && !famNew.length) return toast("Choose at least one family member for the family plan"); }
     const paid = Math.round(+$("cpd").value), total = p.price - d; if (!(paid >= 0) || paid > total) return toast("Paying now must be between ₹0 and " + inr(total));
     if (d && !$("cr").value.trim()) return toast("Write the reason for the discount");
     if (d > lim && !canPrice()) { const pin = $("cop").value; let ok = false;
@@ -529,17 +627,20 @@ function collect(memberId, planId){
     const pay = { id: uid("p"), no: nextNo(), date: TODAY, memberId: m.id, planId: p.id, from: $("cf").value, to: $("ct").value, list: p.price, discount: d, discReason: $("cr").value.trim(), amount: paid, due: total - paid || undefined, dueBy: total - paid > 0 ? $("cdd").value || undefined : undefined,
       mode: $("cmode").value, by: U.staffId, note: $("cn").value.trim(), shot: el._shot || "", void: false, trainer: p.pt ? ($("ctr").value || m.trainer) : undefined, ts: Date.now() };
     if (p.pt && pay.trainer) m.trainer = pay.trainer;
+    if (famIn.length || famNew.length) { famNew.forEach(x => { x.code = newCode(); S.members.push(x); log("Member added", `${x.code} ${x.name} (family plan with ${m.name})`); });
+      const fl = [...famIn.map(member), ...famNew]; pay.family = [m.id, ...fl.map(x => x.id)];
+      fl.forEach(x => { famLink(m, x); if (!x.start || statusOf(x).k === "expired" || !x.end) x.start = pay.from; x.end = pay.to; x.plan = p.id; }); }
     if (p.upgrade && el._up) { pay.upgradeOf = el._up.id; pay.upgradeTo = p.upgrade.to; pay.from = el._up.from; pay.to = $("ct").value; }
     S.payments.push(pay);
     if (pay.upgradeTo) { m.end = pay.to; m.plan = pay.upgradeTo; }
     else if (!p.pt) { if (!m.start || D(pay.from) <= D(m.end || TODAY) || statusOf(m).k === "expired") m.start = m.start && statusOf(m).k !== "expired" ? m.start : pay.from; m.end = pay.to; m.plan = p.id; }
-    log("Fee collected", `${pay.no} · ${m.name} · ${inr(pay.amount)} ${pay.mode}${d ? ` · discount ${inr(d)} (${pay.discReason})` : ""}${pay.due ? ` · balance due ${inr(pay.due)}` : ""}`);
+    log("Fee collected", `${pay.no} · ${m.name}${pay.family ? ` + family (${pay.family.slice(1).map(i => member(i).name).join(", ")})` : ""} · ${inr(pay.amount)} ${pay.mode}${d ? ` · discount ${inr(d)} (${pay.discReason})` : ""}${pay.due ? ` · balance due ${inr(pay.due)}` : ""}`);
     save(); el.remove(); receiptSheet(pay.id, true); if (view !== "check") shell(); };
 }
 function shrink(file){ return new Promise(res => { if (!file) return res(""); const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 700 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); let q = .7, d = c.toDataURL("image/jpeg", q); while (d.length > 44000 && q > .2) { q -= .1; d = c.toDataURL("image/jpeg", q); } if (d.length > 44000) { const c2 = document.createElement("canvas"); c2.width = c.width / 2; c2.height = c.height / 2; c2.getContext("2d").drawImage(c, 0, 0, c2.width, c2.height); d = c2.toDataURL("image/jpeg", .5); } res(d); }; im.src = r.result; }; r.readAsDataURL(file); }); }
 function receiptText(p){ const m = member(p.memberId);
   const what = p.kind === "pos" ? `Items: ${(p.items || []).map(i => `${i.name} × ${i.qty}`).join(", ")}` : p.kind === "due" ? `For: balance of receipt ${(S.payments.find(x => x.id === p.dueFor) || {}).no || ""}` : `Plan: ${plan(p.planId).name}\nValid: ${fmt(p.from)} to ${fmt(p.to)}${planLines(benefitPlan(p)).length ? `\nIncludes: ${planLines(benefitPlan(p)).join(", ")}` : ""}`;
-  return `*Rhino's Gym: payment receipt*\nReceipt: ${p.no}\nDate: ${fmt(p.date)}\n${p.memberId ? `Member: ${m.name} (${m.code || ""})` : `Customer: ${p.walkin || "Walk-in"}`}\n${what}\nAmount paid: ${inr(p.amount)} (${p.mode})${p.discount ? `\nDiscount: ${inr(p.discount)}` : ""}${p.due ? `\nBalance due: ${inr(dueLeft(p))}` : ""}\nReceived by: ${staffName(p.by)}\n\nIf this does not match what you paid, please call the owner: ${S.gym.phone}`; }
+  return `*Rhino's Gym: payment receipt*\nReceipt: ${p.no}\nDate: ${fmt(p.date)}\n${p.memberId ? `Member: ${m.name} (${m.code || ""})` : `Customer: ${p.walkin || "Walk-in"}`}${(p.family || []).length > 1 ? `\nFamily plan for: ${p.family.map(i => `${member(i).name} (${member(i).code || ""})`).join(", ")}` : ""}\n${what}\nAmount paid: ${inr(p.amount)} (${p.mode})${p.discount ? `\nDiscount: ${inr(p.discount)}` : ""}${p.due ? `\nBalance due: ${inr(dueLeft(p))}` : ""}\nReceived by: ${staffName(p.by)}\n\nIf this does not match what you paid, please call the owner: ${S.gym.phone}`; }
 /* ---------- printed bill (A4 and small receipt printer) ---------- */
 const GYMD = { legal: "M/s Baba Deep Singh Ji Enterprise", address: "4th Floor, SCO 54-55, Divine Plaza, D-Block, Ranjit Avenue, Amritsar, Punjab", gstin: "03CXWPK7003A1ZR",
   phone: "+91 75288 18080", phone2: "+91 98887 34269", email: "rhinosgym05@gmail.com", web: "rhinosgym.in/amritsar-punjab",
@@ -626,7 +727,7 @@ body:not(.sm) .hd{padding:18px 28px 18px}body:not(.sm) .logo{width:100px;height:
 <div class="stripe"></div>
 <div class="body"><div class="two">
 <div class="box"><h4>From</h4><div class="big">${esc(G.legal)}</div><p>${esc(G.address)}</p><p><b>GSTIN</b> ${esc(G.gstin)}</p><p>📞 ${esc(G.phone)}${G.phone2 ? " · " + esc(G.phone2) : ""}</p><p>✉ ${esc(G.email)}</p><p>🌐 ${esc(G.web)}</p></div>
-<div class="box"><h4>Billed to</h4><div class="big">${esc(p.memberId ? m.name : p.walkin || "Walk-in customer")}</div>${p.memberId ? `<p><b>Member ID</b> ${esc(m.code || "")}</p><p><b>Phone</b> ${esc(m.phone || "")}</p>${m.address ? `<p><b>Address</b> ${esc(m.address)}</p>` : ""}` : ""}<p><b>Billed by</b> ${esc(staffName(p.by))}</p><p><b>Payment</b> ${esc(p.mode)}</p></div></div>
+<div class="box"><h4>Billed to</h4><div class="big">${esc(p.memberId ? m.name : p.walkin || "Walk-in customer")}</div>${p.memberId ? `<p><b>Member ID</b> ${esc(m.code || "")}</p><p><b>Phone</b> ${esc(m.phone || "")}</p>${(p.family || []).length > 1 ? `<p><b>Family plan</b> ${p.family.map(i => esc(member(i).name) + " (" + esc(member(i).code || "") + ")").join(", ")}</p>` : ""}${m.address ? `<p><b>Address</b> ${esc(m.address)}</p>` : ""}` : ""}<p><b>Billed by</b> ${esc(staffName(p.by))}</p><p><b>Payment</b> ${esc(p.mode)}</p></div></div>
 ${mem && p.memberId ? `<div class="pass"><div class="pm"><img src="../img/logo.png" alt=""><div><div class="lab">MEMBER PASS</div><div class="nm D">${esc(m.name)}</div><div class="row"><span>Plan<b>${esc(PL)}</b></span><span>Valid from<b>${fmt(p.from)}</b></span><span>Valid till<b>${fmt(p.to)}</b></span><span>Duration<b>${days} days</b></span></div></div></div>
 <div class="stub">${qrMem ? `<div class="q">${qrMem}</div>` : ""}<span>MEMBER ID</span><b class="D">${esc(m.code || "")}</b><span>Scan at the desk to check in</span></div></div>` : ""}
 <table class="${pos ? "" : "mb"}"><thead><tr><th>${pos ? "Item" : "Description"}</th><th class="c">${pos ? "Qty × rate" : due ? "" : "Period"}</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table>
@@ -741,8 +842,10 @@ function doCheck(id){
   log("Check-in", `${m.name}${s.k === "expired" ? " (membership expired)" : ""}`); save();
   check();
   $("cout").innerHTML = s.k === "expired" || s.k === "none" ? `<div class="checkres" style="background:var(--badbg);color:var(--bad)">✕ ${esc(m.name)}: fee not paid<br><span style="font-size:13px;font-weight:500;color:var(--soft)">Membership ended ${fmt(m.end)}. Collect the fee before training. The owner can see this visit.</span><br><button class="btn bad" id="cfee" style="margin-top:10px">Collect fee now</button></div>`
+    : s.frozen ? `<div class="checkres" style="background:var(--frzbg);color:var(--frz)">❄️ ${esc(m.name)}: membership is frozen till ${fmt(fzEnd(s.frozen))}<br><span style="font-size:13px;font-weight:500;color:var(--soft)">Back to train? End the freeze so the left-over days are not lost twice.</span><br><button class="btn acc" id="cunf" style="margin-top:10px">End freeze now</button></div>`
     : `<div class="checkres" style="background:var(--okbg);color:var(--ok)">✓ Welcome, ${esc(m.name.split(" ")[0])}!<br><span style="font-size:13px;font-weight:500;color:var(--soft)">${s.t}</span></div>`;
   if ($("cfee")) $("cfee").onclick = () => collect(id);
+  if ($("cunf")) $("cunf").onclick = () => { endFreeze(m, s.frozen); check(); $("cout").innerHTML = `<div class="checkres" style="background:var(--okbg);color:var(--ok)">✓ Welcome back, ${esc(m.name.split(" ")[0])}!<br><span style="font-size:13px;font-weight:500;color:var(--soft)">Freeze ended. Valid till ${fmt(m.end)}</span></div>`; };
 }
 
 /* ---------- PENDING PAYMENTS (part payments) ---------- */
@@ -1146,7 +1249,7 @@ function reports(){
   $("rf").onchange = e => { rFrom = e.target.value; reports(); }; $("rt").onchange = e => { rTo = e.target.value; reports(); };
   $("csvP").onclick = () => csv(`rhinos-payments-${rFrom}-to-${rTo}.csv`, [["Receipt", "Date", "Member", "Member ID", "Phone", "Plan", "From", "To", "Plan price", "Discount", "Discount reason", "Amount", "Mode", "Collected by", "Cancelled", "Cancel reason"],
     ...all.map(p => { const m = member(p.memberId); return [p.no, p.date, m.name, m.code, m.phone, plan(p.planId).name, p.from, p.to, p.list, p.discount, p.discReason, p.amount, p.mode, staffName(p.by), p.void ? "Yes" : "", p.voidReason || ""]; })]);
-  $("csvM").onclick = () => csv("rhinos-members.csv", [["Member ID", "Name", "Phone", "Joined", "Plan", "Start", "End", "Status", "Trainer", "Total paid"], ...S.members.map(m => [m.code, m.name, m.phone, m.joined, plan(m.plan).name, m.start, m.end, statusOf(m).t, m.trainer ? staffName(m.trainer) : "", (ix().paid.get(m.id) || 0)])]);
+  $("csvM").onclick = () => csv("rhinos-members.csv", [["Member ID", "Name", "Phone", "Joined", "Plan", "Start", "End", "Renewal date", "Status", "Trainer", "Total paid"], ...S.members.map(m => [m.code, m.name, m.phone, m.joined, plan(m.plan).name, m.start, endOf(m), renewOn(m), statusOf(m).t, m.trainer ? staffName(m.trainer) : "", (ix().paid.get(m.id) || 0)])]);
 }
 function plTable(){ const rows = [];
   for (let k = 5; k >= 0; k--) { const ym = iso(addM(new Date(today().getFullYear(), today().getMonth(), 1), -k)).slice(0, 7), lp = live().filter(p => p.date.slice(0, 7) === ym);
@@ -1170,8 +1273,8 @@ function audit(){
 function settings(){
   const M = $("main"), st = S.settings;
   M.innerHTML = top("Settings", "Plans and prices, PINs, backup and importing real data") +
-  `<div class="grid g2"><div class="card"><h3>Membership plans <small>only the owner can change prices</small></h3><div class="tw"><table><tbody>${S.plans.map((p, i) => p.active === false ? "" : `<tr><td><input data-pn="${i}" value="${esc(p.name)}" style="border:0;font-weight:600;width:100%;background:none"></td><td class="r" style="width:90px"><input data-pm="${i}" value="${p.months}" inputmode="numeric" style="width:40px;text-align:right;border:1px solid var(--hair);border-radius:6px;padding:4px"> mo</td><td class="r" style="width:120px">₹<input data-pp="${i}" value="${p.price}" inputmode="numeric" style="width:80px;text-align:right;border:1px solid var(--hair);border-radius:6px;padding:4px">${p.pt ? `<br><small style="color:var(--soft)"><input data-ps="${i}" value="${p.sessions || 0}" inputmode="numeric" style="width:40px;text-align:right;border:1px solid var(--hair);border-radius:6px;padding:2px"> sessions</small>` : ""}</td></tr>`).join("")}</tbody></table></div>
-      <div class="acts" style="margin-top:10px"><button class="btn sm ghost" id="addP">${ic("plus")}Add plan</button><button class="btn sm ghost" id="addPT">+ PT package</button><button class="btn sm acc" id="saveP">Save plans</button></div></div>
+  `<div class="grid g2"><div class="card"><h3>Membership plans <small>only the owner can change prices</small></h3><div class="tw"><table><tbody>${S.plans.map((p, i) => p.active === false ? "" : `<tr><td><input data-pn="${i}" value="${esc(p.name)}" style="border:0;font-weight:600;width:100%;background:none">${p.pt ? "" : `<small style="color:var(--soft);display:block">❄️ <input data-pz="${i}" value="${p.freeze != null && p.freeze !== "" ? p.freeze : ""}" placeholder="${freezeDays(p)}" inputmode="numeric" style="width:40px;text-align:right;border:1px solid var(--hair);border-radius:6px;padding:2px"> freeze days${p.family > 1 ? ` · 👨‍👩‍👧 <input data-pf="${i}" value="${p.family}" inputmode="numeric" style="width:32px;text-align:right;border:1px solid var(--hair);border-radius:6px;padding:2px"> people` : ""}</small>`}</td><td class="r" style="width:90px"><input data-pm="${i}" value="${p.months}" inputmode="numeric" style="width:40px;text-align:right;border:1px solid var(--hair);border-radius:6px;padding:4px"> mo</td><td class="r" style="width:120px">₹<input data-pp="${i}" value="${p.price}" inputmode="numeric" style="width:80px;text-align:right;border:1px solid var(--hair);border-radius:6px;padding:4px">${p.pt ? `<br><small style="color:var(--soft)"><input data-ps="${i}" value="${p.sessions || 0}" inputmode="numeric" style="width:40px;text-align:right;border:1px solid var(--hair);border-radius:6px;padding:2px"> sessions</small>` : ""}</td></tr>`).join("")}</tbody></table></div>
+      <div class="acts" style="margin-top:10px"><button class="btn sm ghost" id="addP">${ic("plus")}Add plan</button><button class="btn sm ghost" id="addPT">+ PT package</button><button class="btn sm ghost" id="addPF">+ Family plan</button><button class="btn sm acc" id="saveP">Save plans</button></div></div>
     <div class="card"><h3>Security</h3><div class="two"><label class="f">Owner PIN<input id="p0" value="${st.ownerPin}" maxlength="4" inputmode="numeric"></label><label class="f">Manager PIN<input id="p1" value="${st.managerPin}" maxlength="4" inputmode="numeric"></label></div>
       <div class="two"><label class="f">Front desk PIN<input id="p2" value="${st.deskPin}" maxlength="4" inputmode="numeric"></label><label class="f">Front desk discount limit (₹)<input id="dl" value="${st.discountLimit}" inputmode="numeric"><small>Managers and the owner can give any discount</small></label></div>
       <button class="btn sm acc" id="saveS" style="margin-top:12px">Save</button></div></div>
@@ -1189,7 +1292,11 @@ function settings(){
     : `<p style="color:var(--soft);font-size:13.5px">Paste the gym's Apps Script web-app link to switch this device from demo to the real online database.</p><label class="f">Web-app link<input id="apiu" placeholder="https://script.google.com/macros/s/…/exec"></label><button class="btn sm acc" id="conn" style="margin-top:10px">Connect</button>`}</div>`;
   M.querySelectorAll("[data-pp],[data-pm],[data-pn]").forEach(i => i.oninput = () => {});
   $("saveP").onclick = () => { S.plans.forEach((p, i) => { if (!M.querySelector(`[data-pp="${i}"]`)) return; const np = +M.querySelector(`[data-pp="${i}"]`).value || p.price, nm = +M.querySelector(`[data-pm="${i}"]`).value || p.months, nn = M.querySelector(`[data-pn="${i}"]`).value.trim() || p.name;
-      if (np !== p.price || nm !== p.months || nn !== p.name) log("Plan changed", `${p.name} ${inr(p.price)}/${p.months}mo → ${nn} ${inr(np)}/${nm}mo`); Object.assign(p, { price: np, months: nm, name: nn }); }); save(); toast("Plans saved"); };
+      const zi = M.querySelector(`[data-pz="${i}"]`), fi = M.querySelector(`[data-pf="${i}"]`), nz = zi ? (zi.value.trim() === "" ? undefined : Math.max(0, Math.round(+zi.value || 0))) : p.freeze, nf = fi ? Math.max(2, Math.min(10, Math.round(+fi.value || 2))) : p.family;
+      if (np !== p.price || nm !== p.months || nn !== p.name) log("Plan changed", `${p.name} ${inr(p.price)}/${p.months}mo → ${nn} ${inr(np)}/${nm}mo`);
+      if (nz !== p.freeze) log("Plan freeze days changed", `${nn}: ${freezeDays(p)} → ${nz === undefined ? "gym rule" : nz} days`); if (nf !== p.family) log("Family plan size changed", `${nn}: ${p.family} → ${nf} people`);
+      Object.assign(p, { price: np, months: nm, name: nn }); if (nz === undefined) delete p.freeze; else p.freeze = nz; if (nf) p.family = nf; }); save(); toast("Plans saved"); };
+  $("addPF").onclick = () => { S.plans.push({ id: uid("P"), name: "Family plan (2 people)", months: 3, price: 15000, pt: false, family: 2 }); log("Plan added", "Family plan (2 people)"); save(); settings(); toast("Family plan added: set the name, months, price and people, then Save plans"); };
   $("addP").onclick = () => { S.plans.push({ id: uid("P"), name: "New plan", months: 1, price: 1000, pt: false }); save(); settings(); };
   if ($("addPT")) $("addPT").onclick = () => { S.plans.push({ id: uid("P"), name: "New PT package", months: 1, price: 5000, pt: true, sessions: 26 }); save(); settings(); };
   M.querySelectorAll("[data-ps]").forEach(i => i.onchange = () => { const p = S.plans[+i.dataset.ps]; p.sessions = Math.max(0, +i.value || 0); log("PT sessions changed", `${p.name}: ${p.sessions}`); save(); toast("Saved"); });

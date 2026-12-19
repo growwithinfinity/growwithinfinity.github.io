@@ -622,3 +622,11 @@ html[data-theme="night"] select.btn.ghost{background:rgba(255,255,255,.1);color:
 .enter .pcw i,.pchart.grow .pcw i,.enter .chart i,.enter .bars2 i,.enter .bars .t i,.enter .dn svg,.enter .dn circle[style]{animation-duration:.4s!important;animation-delay:0s!important}
 .sheet .in{animation-duration:.18s!important}
 .lposter{animation:none!important}
+/* membership freeze (ice blue), renewal date, family */
+:root{--frz:#0b6aa2;--frzbg:#e2f1fb}
+html[data-theme="night"]{--frz:#7cc8f2;--frzbg:rgba(56,152,214,.2)}
+.tag.frz{background:var(--frzbg);color:var(--frz)}
+.status.frz{background:var(--frzbg)}
+.rnw{display:block;font-size:11.5px;color:var(--soft);margin-top:3px;white-space:nowrap}
+.status .rnwb{display:block;margin-top:3px;font-size:13px;color:var(--ink)}
+.status .rnwb b{display:inline;font-size:13px}
