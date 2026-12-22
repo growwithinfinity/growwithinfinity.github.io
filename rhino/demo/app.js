@@ -791,7 +791,7 @@ function cashClose(){
 /* ---------- CHECK-IN ---------- */
 function check(){
   const M = $("main"); const tv = S.visits.filter(v => v.date === TODAY && v.kind !== "pt").sort((a, b) => b.time.localeCompare(a.time));
-  M.innerHTML = top("Check-in", `${tv.length} visits today. Scan the member's QR card, or search their name.`, `<button class="btn ghost" id="camB">📷 Scan QR</button>` + (isOwner() ? "" : `<button class="btn acc" id="pc">${ic("plus")}Collect fee</button>`)) +
+  M.innerHTML = top("Check-in", `${tv.length} visits today. Scan the member's QR card, or search their name.`, `<button class="btn ghost" id="camB">📷 Scan QR</button>` + (isOwner() || isTrainer() ? "" : `<button class="btn acc" id="pc">${ic("plus")}Collect fee</button>`)) +
   `<div class="grid g2"><div class="card"><label class="search" style="height:52px">${ic("search")}<input id="cq" placeholder="Name, phone or member ID" autocomplete="off" style="font-size:16px"></label><div id="cres"></div><div id="cout"></div></div>
    <div class="card"><h3>Today <small>${tv.length} in</small></h3>${tv.length ? `<div class="tw"><table><tbody>${tv.map(v => { const m = member(v.memberId), s = statusOf(m); return `<tr class="click" data-m="${m.id}"><td><div class="person">${avatar(m.name)}<div><b>${esc(m.name)}</b><span>${esc(v.time)} · by ${esc(staffName(v.by).split(" ")[0])}</span></div></div></td><td class="r"><span class="tag ${s.c}">${s.k === "expired" ? "Not paid" : "OK"}</span></td></tr>`; }).join("")}</tbody></table></div>` : '<p class="empty">Nobody yet</p>'}</div></div>`;
   bindCommon(M); if ($("pc")) $("pc").onclick = () => collect();
