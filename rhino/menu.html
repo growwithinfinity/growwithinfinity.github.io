@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nutrition Treat · Order at Rhino's Gym</title>
+<title>Nutrition Treat café menu · Protein meals & shakes at Rhino's Gym, Amritsar</title>
+<meta name="description" content="Menu of Nutrition Treat, the healthy café inside Rhino's Gym, Ranjit Avenue, Amritsar: protein meals, salads, sandwiches, biryani and shakes.">
+<link rel="canonical" href="https://growwithinfinity.github.io/rhino/menu.html">
 <meta name="theme-color" content="#B5D3A0">
 <link rel="preload" href="nt/dela.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="nt/salad.webp" as="image">
@@ -449,7 +451,7 @@ function drawMenu(){
   const q=query.trim().toLowerCase();
   let html=CAFE.menu.map((c,i)=>{ const its=c.items.filter(it=>(!vegOnly||it.v)&&(!q||(it.n+" "+it.d+" "+c.cat).toLowerCase().includes(q))); if(!its.length) return "";
     return `<section class="cat" id="c${i}" data-ci="${i}"><div class="cat-h"><span class="eb">${its.length} ${its.length>1?"ITEMS":"ITEM"}</span><h3>${esc(c.cat)}</h3>
-      <div class="plate"><img src="img/${c.img}.jpg" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="plate"><img src="img/${c.img}.jpg" alt="${esc(c.cat)} at Nutrition Treat café" loading="lazy" decoding="async"></div></div>
       <div class="items">${its.map(it=>`<div class="it" id="d-${it.id}" data-id="${it.id}">${thumb(it)}<div class="t"><b>${vgm(it.v)}${esc(it.n)}</b>${it.d?`<span class="d">${esc(it.d)}</span>`:""}<em>${inr(it.p)}</em></div><div data-q="${it.id}"></div></div>`).join("")}</div></section>`; }).join("");
   if(!html) html=`<div class="nores"><b>NOTHING FOUND</b><span>Try "paneer", "shake" or "chicken".</span></div>`;
   $("menu").innerHTML=html; $("picks").hidden=!!q||vegOnly&&!FEAT.some(f=>f.it.v);

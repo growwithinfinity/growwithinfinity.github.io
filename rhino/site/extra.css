@@ -24,3 +24,7 @@
 .tips3 .card{display:flex;flex-direction:column;justify-content:space-between;min-height:200px;text-decoration:none;color:inherit}.tips3 .icn{font-size:30px}
 .instb{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;text-decoration:underline}
 @media (max-width:900px){.team{grid-template-columns:1fr 1fr}.stories,.events,.tips3{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.trow{grid-template-columns:1fr;gap:2px}}
+
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav__logo{white-space:nowrap}
+@media (max-width:430px){.langb{padding:0 10px!important;font-size:12px}.nav__actions{gap:6px}.nav__actions [data-soc]{display:none!important}}

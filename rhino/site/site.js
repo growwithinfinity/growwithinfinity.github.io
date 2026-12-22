@@ -64,7 +64,7 @@ $$(".rv,.rvs,.ft-big").forEach(el=>io.observe(el));
 /* ---------- café: rotating plates + dish rail (real menu items) ---------- */
 (function(){ const F=(window.CAFE&&CAFE.featured)||[]; if(!F.length) return;
   const pl=$("plates"), now=$("plateNow");
-  if(pl){ pl.innerHTML=F.map(f=>`<img src="${f.img}" alt="" loading="lazy" decoding="async">`).join(""); const ims=$$("img",pl); let k=0;
+  if(pl){ pl.innerHTML=F.map(f=>`<img src="${f.img}" alt="Healthy meal at Nutrition Treat café, Rhino's Gym" loading="lazy" decoding="async">`).join(""); const ims=$$("img",pl); let k=0;
     const show=()=>{ ims.forEach((im,i)=>{ im.classList.toggle("on",i===k); im.classList.toggle("out",i===(k-1+ims.length)%ims.length); });
       const it=F[k].it; if(now&&it) now.innerHTML=`Now showing: <b>${esc(it.n)}</b> · ${inr(it.p)}`; };
     show(); if(!RM) setInterval(()=>{ if(document.hidden) return; k=(k+1)%ims.length; show(); },2600); }
