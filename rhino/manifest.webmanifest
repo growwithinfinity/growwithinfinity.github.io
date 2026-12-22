@@ -1,0 +1,14 @@
+{
+  "name": "Rhino's Gym, Amritsar",
+  "short_name": "Rhino's Gym",
+  "description": "Rhino's Gym, Ranjit Avenue, Amritsar: order food, Wi-Fi, plans, member corner and more.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e3e4e9",
+  "theme_color": "#1f6f86",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

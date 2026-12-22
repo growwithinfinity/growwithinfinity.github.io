@@ -92,6 +92,14 @@ GYM.trainers = [
 ];
 GYM.crowd = [15,35,55,60,45,30,20,18,20,25,30,45,70,90,95,80,55,30]; // typical busy % for 6 AM … 11 PM (sample)
 
+/* ===== Real details for the new website sections (each section stays hidden until filled) ===== */
+GYM.team = [];      // coaches: { name: "Arjun Singh", role: "Head coach · Strength & fat loss", years: "8 yrs", photo: "img/team/arjun.jpg", insta: "" }
+GYM.stories = [];   // transformations (only with the member's OK): { name: "Gurpreet K.", time: "4 months", before: "img/stories/g1.jpg", after: "img/stories/g2.jpg", text: "Lost 12 kg" }
+GYM.classes = {};   // class timetable, 0 = Sunday … 6 = Saturday: { 1: [["07:00","08:00","Yoga","Coach name"]], … }
+GYM.gallery = [];   // gym photos: ["img/gallery/1.jpg", …]
+GYM.video = "";     // video tour link (Instagram reel or YouTube)
+GYM.events = [];    // { date: "2026-12-25", title: "Deadlift challenge", text: "Winners: …", photo: "img/events/dl.jpg" }
+
 /* Nutrition Treat café inside the gym */
 window.CAFE = {
   name: "Nutrition Treat",

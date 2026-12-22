@@ -1,0 +1,26 @@
+/* Rhino's Gym website, Dec 2026 additions */
+.langb{padding:0 14px!important;font-size:13px;white-space:nowrap}
+#mani.tr{color:var(--ink)}
+.team,.stories,.events,.tips3{margin-top:clamp(28px,4vw,50px);display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stories,.events,.tips3{grid-template-columns:repeat(3,1fr)}
+.tcard,.scard,.ecard{border-radius:22px;box-shadow:inset 0 0 0 1px var(--hair);padding:14px;display:flex;flex-direction:column;gap:12px;background:transparent;transition:background .3s}
+.tcard:hover,.scard:hover,.ecard:hover{background:#fff}
+.tcard img,.tav{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--card2)}
+.tav{display:grid;place-items:center;font-size:48px;font-weight:600;color:var(--violet)}
+.tcard .t,.scard .t,.ecard .t,.tips3 .t{font-size:20px;font-weight:500;letter-spacing:-.03em;margin:0}
+.tcard .d,.scard .d,.ecard .d,.tips3 .d{font-size:14px;color:var(--ink-soft);margin:4px 0 0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ba figure{margin:0;position:relative}.ba img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+.ba figcaption{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:600;background:rgba(0,0,0,.6);color:#fff;padding:3px 8px;border-radius:999px}
+.ecard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}.ecard small{font-size:12px;color:var(--ink-faint)}
+.tt{margin-top:clamp(28px,4vw,50px)}.ttabs{display:flex;gap:6px;flex-wrap:wrap}
+.ttabs button{height:38px;padding:0 16px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--hair);font:500 14px Inter,sans-serif;cursor:pointer}
+.ttabs button.on{background:var(--ink);color:#fff;box-shadow:none}
+.tlist{margin-top:14px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--hair);padding:6px 18px}
+.trow{display:grid;grid-template-columns:170px 1fr auto;gap:12px;padding:14px 0;border-top:1px solid var(--hair);align-items:center}.trow:first-child{border-top:0}
+.trow span{font-weight:500}.trow small{color:var(--ink-soft)}
+.gal{margin-top:clamp(28px,4vw,50px);display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gi{padding:0;border:0;background:none;cursor:zoom-in}.gi img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
+.lbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:20px;cursor:zoom-out}.lbox img{max-width:100%;max-height:90vh;border-radius:14px}
+.tips3 .card{display:flex;flex-direction:column;justify-content:space-between;min-height:200px;text-decoration:none;color:inherit}.tips3 .icn{font-size:30px}
+.instb{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;text-decoration:underline}
+@media (max-width:900px){.team{grid-template-columns:1fr 1fr}.stories,.events,.tips3{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.trow{grid-template-columns:1fr;gap:2px}}

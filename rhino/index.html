@@ -4,13 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rhino's Gym — Strength · Muscle · Transformation</title>
-<meta name="description" content="Rhino's Gym, D-Block, Ranjit Avenue, Amritsar. Train harder, grow stronger. Order from the Nutrition Treat café, track calories, get your plan.">
+<meta name="description" content="Rhino's Gym: premium gym in D-Block, Ranjit Avenue, Amritsar. Expert trainers, personal training, yoga & dance, nutrition café inside. Open every day 6 AM – 11 PM. Book a free trial.">
 <meta name="theme-color" content="#e3e4e9">
 <link rel="icon" href="img/logo.png">
+<link rel="canonical" href="https://growwithinfinity.github.io/rhino/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Rhino's Gym">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rhino's Gym">
+<meta property="og:title" content="Rhino's Gym, Ranjit Avenue, Amritsar">
+<meta property="og:description" content="Premium gym in D-Block, Ranjit Avenue, Amritsar. Expert trainers, personal training, nutrition café inside. Open every day 6 AM to 11 PM.">
+<meta property="og:image" content="https://growwithinfinity.github.io/rhino/site/poster.jpg">
+<meta property="og:image:width" content="1024"><meta property="og:image:height" content="1024">
+<meta property="og:url" content="https://growwithinfinity.github.io/rhino/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthClub","name":"Rhino's Gym","url":"https://growwithinfinity.github.io/rhino/","image":"https://growwithinfinity.github.io/rhino/site/poster.jpg","logo":"https://growwithinfinity.github.io/rhino/img/logo.png","telephone":"+91-75288-18080","priceRange":"₹₹","address":{"@type":"PostalAddress","streetAddress":"4th Floor, SCO 54-55, Divine Plaza, D-Block, Ranjit Avenue","addressLocality":"Amritsar","addressRegion":"Punjab","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"06:00","closes":"23:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"209"},"hasMap":"https://www.google.com/maps/search/?api=1&query=Rhino%27s+Gym+Amritsar&query_place_id=ChIJLXd2lVNlGTkRjNjUSr21v54","sameAs":["https://www.instagram.com/rhinosgym.amritsar/","https://www.threads.net/@rhinosgym.amritsar"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Personal training","value":true},{"@type":"LocationFeatureSpecification","name":"Nutrition café","value":true},{"@type":"LocationFeatureSpecification","name":"Parking","value":true},{"@type":"LocationFeatureSpecification","name":"Lockers","value":true}]}</script>
 <link rel="preload" href="site/poster.jpg" as="image">
 <link rel="preload" href="site/inter-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site/main.css?v=20261212c">
 <link rel="stylesheet" href="site/tools.css?v=20261212c">
+<link rel="stylesheet" href="site/extra.css?v=20261222a">
 <script>window.RhinoPoster=new Promise(function(res,rej){var i=new Image();i.decoding="async";i.onload=function(){res(i)};i.onerror=rej;i.src="site/poster.jpg";});</script>
 </head>
 <body>
@@ -82,9 +96,10 @@
     <a href="#facilities" data-close-menu data-f="facilities"><small>04</small>Inside Rhino's</a>
     <a href="#why" data-close-menu data-f="why"><small>05</small>Why Rhino's</a>
     <a href="#plans" data-close-menu data-f="pricing"><small>06</small>Membership plans</a>
-    <a href="#visit" data-close-menu><small>06</small>Visit us</a>
-    <a href="manage/hub.html"><small>07</small>Member corner</a>
-    <a href="manage/join.html"><small>08</small>Join / renew online</a>
+    <a href="#visit" data-close-menu><small>07</small>Visit us</a>
+    <a href="manage/hub.html"><small>08</small>Member corner</a>
+    <a href="manage/join.html"><small>09</small>Join / renew online</a>
+    <a href="tips.html"><small>10</small>Fitness tips</a>
   </div>
   <div class="menu__foot">
     <span id="mArea"></span>
@@ -218,11 +233,51 @@
     </div>
   </section>
 
+  <section class="wrap sec" id="team" hidden>
+    <div class="eyebrow rv"><b>Our coaches</b></div>
+    <h2 class="h2 rv">Meet the team.</h2>
+    <div class="team" data-fill></div>
+  </section>
+
+  <section class="wrap sec" id="stories" hidden>
+    <div class="eyebrow rv"><b>Real results</b></div>
+    <h2 class="h2 rv">Members who did it.</h2>
+    <div class="stories" data-fill></div>
+  </section>
+
+  <section class="wrap sec" id="classes" hidden>
+    <div class="eyebrow rv"><b>Class timetable</b></div>
+    <h2 class="h2 rv">Classes this week.</h2>
+    <div class="tt" data-fill></div>
+  </section>
+
   <section class="wrap sec" id="plans" data-f="pricing">
     <div class="eyebrow rv">(06) <b>Membership plans</b></div>
     <h2 class="h2 rv">Pick your plan.<br><span class="soft">Start today.</span></h2>
     <div class="plans rvs" id="plansGrid"></div>
     <div class="comeback rv" id="comeback"></div>
+  </section>
+
+  <section class="wrap sec" id="gallery" hidden>
+    <div class="eyebrow rv"><b>Gallery</b></div>
+    <h2 class="h2 rv">Take a look inside.</h2>
+    <div data-fill></div>
+  </section>
+
+  <section class="wrap sec" id="events" hidden>
+    <div class="eyebrow rv"><b>Events</b></div>
+    <h2 class="h2 rv">Competitions &amp; winners.</h2>
+    <div class="events" data-fill></div>
+  </section>
+
+  <section class="wrap sec" id="tipsec">
+    <div class="eyebrow rv"><b>Fitness tips</b></div>
+    <div class="tips3">
+      <a class="card" href="tips.html#protein"><span class="icn">🥚</span><div><p class="t">How much protein do you need?</p><p class="d">Simple Indian sources: dal, paneer, eggs, soya.</p></div></a>
+      <a class="card" href="tips.html#fatloss"><span class="icn">🔥</span><div><p class="t">Fat loss without starving</p><p class="d">Eat right, walk more, lift weights.</p></div></a>
+      <a class="card" href="tips.html#myths"><span class="icn">❓</span><div><p class="t">5 gym myths</p><p class="d">"Women get bulky", "sweat = fat loss" and more.</p></div></a>
+    </div>
+    <a class="pill pill--menu" href="tips.html" style="margin-top:18px;display:inline-flex">Read all tips <svg class="ic" style="width:16px;height:16px"><use href="#i-arrow"/></svg></a>
   </section>
 
   <section class="wrap sec" id="visit">
@@ -254,7 +309,7 @@
     <a class="pill pill--menu" href="#hero">Back to top ↑</a>
   </div>
   <div class="ft-clip"><div class="ft-big" id="ftBig" aria-hidden="true"><span>R</span><span>h</span><span>i</span><span>n</span><span>o</span><span>'</span><span>s</span></div></div>
-  <div class="ft-bot"><span>© <span id="yr"></span> Rhino's Gym, Amritsar</span><a href="manage/">Staff login</a><a href="https://growwithinfinity.github.io/" target="_blank" rel="noopener">Smart site by Infinity Technologies</a></div>
+  <div class="ft-bot"><span>© <span id="yr"></span> Rhino's Gym, Amritsar</span><a href="tips.html">Fitness tips</a><a href="gym-ranjit-avenue-amritsar.html">Gym in Ranjit Avenue</a><a href="manage/">Staff login</a><button type="button" class="instb" id="instB" hidden>📲 Install the app</button><a href="https://growwithinfinity.github.io/" target="_blank" rel="noopener">Smart site by Infinity Technologies</a></div>
 </footer>
 
 <nav class="dock" id="dock" aria-label="Shortcuts">
@@ -309,7 +364,9 @@
 <div class="sh" id="trialSh" hidden><div class="in">
   <h3>Free trial session <button class="x" data-close aria-label="Close">✕</button></h3>
   <label class="f">Name<input id="tName" autocomplete="name"></label>
-  <label class="f">Preferred time</label><div class="opt" data-group="tTime"><button>Morning</button><button>Afternoon</button><button>Evening</button></div>
+  <label class="f">Phone (optional)<input id="tPhone" inputmode="tel" autocomplete="tel"></label>
+  <label class="f">Day</label><div class="opt" data-group="tDay"></div>
+  <label class="f">Time</label><div class="opt" data-group="tTime"><button class="on">6–8 AM</button><button>8–10 AM</button><button>11 AM–1 PM</button><button>5–7 PM</button><button>7–9 PM</button><button>9–11 PM</button></div>
   <button class="btn wa" id="trialSend"><svg class="ic"><use href="#i-wa"/></svg>Book on WhatsApp</button>
 </div></div>
 <div class="sh" id="bmiSh" hidden><div class="in">
@@ -320,10 +377,12 @@
 </div></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="shared.js?v=20261212c"></script>
+<script src="shared.js?v=20261222a"></script>
 <script src="foods.js?v=20261212c"></script>
 <script src="tools.js?v=20261212c"></script>
 <script src="site/cloth.js?v=20261212c"></script>
 <script src="site/site.js?v=20261212c"></script>
+<script src="site/extra.js?v=20261222a"></script>
+<script src="site/lang.js?v=20261222a"></script>
 </body>
 </html>
