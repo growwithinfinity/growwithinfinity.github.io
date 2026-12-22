@@ -630,3 +630,13 @@ html[data-theme="night"]{--frz:#7cc8f2;--frzbg:rgba(56,152,214,.2)}
 .rnw{display:block;font-size:11.5px;color:var(--soft);margin-top:3px;white-space:nowrap}
 .status .rnwb{display:block;margin-top:3px;font-size:13px;color:var(--ink)}
 .status .rnwb b{display:inline;font-size:13px}
+/* Dec 2026: progress, plans, checklist, target */
+.spk{margin:4px 0 6px}.spk small{font-size:11.5px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.spark{width:100%;height:64px;display:block}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pics figure{margin:0}.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--bg)}.pics figcaption{font-size:12px;color:var(--soft);margin-top:4px;text-align:center}
+.mrow.chk{align-items:center;gap:10px}.mrow.chk.done span{color:var(--ink)}.mrow.chk .acts{display:flex;gap:6px}
+.tgt .tbar{position:relative;height:12px;border-radius:999px;background:var(--bg);margin:6px 0 10px;overflow:visible}.tgt .tbar i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--acc),#5fc3d9)}.tgt .tbar em{position:absolute;top:-4px;width:2px;height:20px;background:var(--ink);opacity:.5}
+.btn.warn{background:var(--warnbg);color:var(--warn)}
+.mrow.click{cursor:pointer}
+#role{flex-wrap:wrap}
+.mrow.chk .acts{flex-shrink:0;flex-wrap:nowrap}
